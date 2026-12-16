@@ -1,0 +1,191 @@
+/* Command palette, keyboard shortcut help, snippets and the undo send toast. Flat surfaces, hairline borders, design tokens only. */
+
+kbd {
+  display: inline-block;
+  min-width: 22px;
+  padding: 2px 6px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 16px;
+  text-align: center;
+}
+.kbd-join { color: var(--muted); font-size: 11px; margin: 0 2px; }
+
+/* ---------- Palette ---------- */
+.palette-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: calc(12vh / var(--ui-zoom, 1)) 16px 16px;
+  background: rgba(0, 0, 0, 0.55);
+}
+.palette-panel {
+  box-shadow: var(--elevated-shadow) !important;
+  width: min(640px, 100%);
+  display: flex;
+  flex-direction: column;
+  max-height: calc((100dvh - 12vh) / var(--ui-zoom, 1) - 32px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.palette-input-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 8px 0 16px;
+  height: 56px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.palette-input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  outline: 0;
+}
+.palette-input::placeholder { color: var(--muted); }
+/* The row's bottom border shows focus. !important because the unlayered theme rule for input focus would otherwise win. */
+.palette-input:focus-visible { outline: 0 !important; border-radius: 0 !important; }
+.palette-input-row:focus-within { border-bottom-color: var(--accent); }
+.palette-list { overflow-y: auto; padding: 4px 8px 8px; overscroll-behavior: contain; }
+.palette-group { padding: 12px 8px 4px; font-size: 11px; color: var(--muted); }
+.palette-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--text-2);
+  font-size: 14px;
+  cursor: pointer;
+}
+.palette-option[aria-selected='true'] { background: var(--surface-2); color: var(--text); }
+.palette-option[aria-selected='true'] .palette-icon { color: var(--accent); }
+.palette-icon { display: grid; place-items: center; width: 20px; height: 20px; flex-shrink: 0; color: var(--muted); }
+.palette-icon svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.palette-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-hint { flex-shrink: 0; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
+.palette-empty { margin: 0; padding: 16px 12px 4px; color: var(--muted); font-size: 13px; }
+.palette-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-top: 1px solid var(--border-soft);
+  color: var(--muted);
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.palette-hints { display: inline-flex; align-items: center; gap: 6px; }
+.palette-status { margin-left: auto; text-align: right; }
+@media (max-width: 590px) {
+  .palette-backdrop { padding-top: calc(8vh / var(--ui-zoom, 1)); }
+  .palette-panel { max-height: calc((100dvh - 8vh) / var(--ui-zoom, 1) - 24px); }
+  .palette-hints { display: none; }
+  .palette-status { margin-left: 0; text-align: left; }
+}
+
+/* ---------- Keyboard shortcut help ---------- */
+.shortcuts-panel { width: min(720px, 100%); }
+.shortcut-switch { padding-top: 0; }
+.shortcut-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
+.shortcut-group h4 { margin: 8px 0 4px; font-size: 12px; color: var(--muted); }
+.shortcut-group ul { list-style: none; margin: 0; padding: 0; }
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 36px;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-2);
+  font-size: 13px;
+}
+.shortcut-row:last-child { border-bottom: 0; }
+.shortcut-keys { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex-shrink: 0; }
+@media (max-width: 590px) {
+  .shortcut-groups { grid-template-columns: 1fr; }
+}
+
+/* ---------- Snippets ---------- */
+.snippet-popover { width: 320px; max-width: calc(100vw / var(--ui-zoom, 1) - 16px); max-height: min(calc(60vh / var(--ui-zoom, 1)), 420px); overflow-y: auto; }
+.menu-popover .snippet-choice { display: grid; gap: 2px; justify-items: start; align-items: start; }
+.snippet-choice b { font-size: 13px; color: var(--text); }
+.snippet-choice span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; font-weight: 400; }
+.snippet-popover-empty { margin: 0; padding: 12px; color: var(--muted); font-size: 12px; }
+.snippet-manager-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+.snippet-manager-head .field-hint { margin: 0; }
+.snippet-empty { padding: 32px 16px; text-align: center; border: 1px dashed var(--border); border-radius: 14px; }
+.snippet-empty b { display: block; color: var(--text); }
+.snippet-empty p { margin: 4px 0 0; }
+.snippet-list { list-style: none; margin: 0; padding: 0; border: 1px solid var(--border-soft); border-radius: 14px; overflow: hidden; }
+.snippet-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border-soft); }
+.snippet-item:last-child { border-bottom: 0; }
+.snippet-text { display: grid; gap: 2px; min-width: 0; }
+.snippet-text b { font-size: 13px; color: var(--text); }
+.snippet-text span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; }
+.snippet-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.snippet-form { display: grid; gap: 16px; }
+.snippet-body { min-height: 160px; font-family: var(--font-mono); font-size: 13px; }
+.snippet-error { margin: 0; color: var(--danger); font-size: 12px; }
+.snippet-form-actions { display: flex; justify-content: flex-end; gap: 8px; }
+@media (max-width: 590px) {
+  .snippet-item { align-items: flex-start; flex-direction: column; }
+  .snippet-manager-head { flex-direction: column; }
+}
+
+/* ---------- Undo send toast ---------- */
+.toast.undo-toast {
+  position: relative;
+  overflow: hidden;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 260px;
+  padding-bottom: 14px;
+  pointer-events: auto;
+}
+.undo-button {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 13px;
+}
+.undo-button:hover { background: var(--accent-soft); }
+.undo-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  animation: undo-run var(--undo-ms, 10s) linear forwards;
+}
+.undo-toast.is-sending .undo-bar { display: none; }
+@keyframes undo-run { to { transform: scaleX(0); } }
+
+/* ---------- Composer footer on narrow screens: the buttons wrap instead of running out of the card ---------- */
+@media (max-width: 590px) {
+  .compose-foot-right { flex-wrap: wrap; }
+  .compose-foot-left { flex-wrap: wrap; }
+}

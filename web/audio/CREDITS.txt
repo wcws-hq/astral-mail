@@ -1,0 +1,2 @@
+Notification sounds by Universfield (files universfield-new-notification-033, 036, 037 and 067), supplied by the project owner.
+Check the license terms of the source site before publishing this repository publicly.

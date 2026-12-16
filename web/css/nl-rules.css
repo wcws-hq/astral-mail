@@ -1,0 +1,55 @@
+/* Rules from plain language: the card in Settings > Filters and its preview dialog. Uses the Astral tokens. */
+
+.nl-card { display: grid; gap: 12px; padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-2); }
+.nl-head { display: flex; gap: 12px; align-items: flex-start; }
+.nl-icon { flex: none; width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); }
+.nl-head h3 { margin: 0 0 2px; font-size: 14px; letter-spacing: -0.01em; }
+.nl-head p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.45; }
+.nl-input { resize: vertical; min-height: 64px; line-height: 1.45; }
+.nl-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nl-hint { font-size: 11px; color: var(--muted); line-height: 1.4; }
+
+.nl-help { display: grid; gap: 6px; padding: 12px 14px; border: 1px solid var(--warn-border); border-radius: 12px; background: var(--warn-bg); font-size: 12px; color: var(--text); }
+.nl-help p { margin: 0; line-height: 1.45; }
+.nl-help ul { margin: 0; padding-left: 18px; display: grid; gap: 3px; line-height: 1.45; }
+.nl-help-title { margin-top: 6px !important; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.nl-help-title:first-child { margin-top: 0 !important; }
+.nl-help-note { color: var(--text-2); }
+.nl-help .nl-examples { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.nl-example { padding: 6px 12px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 12px; text-align: left; cursor: pointer; transition: border-color 0.15s, color 0.15s; }
+.nl-example:hover, .nl-example:focus-visible { border-color: var(--accent-border); color: var(--accent); }
+
+.nl-more summary { cursor: pointer; width: fit-content; font-size: 12px; color: var(--muted); }
+.nl-more summary:hover { color: var(--text); }
+.nl-more ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 12px; color: var(--text-2); line-height: 1.5; }
+
+.nl-preview { display: grid; gap: 14px; }
+.nl-source { margin: 0; font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.nl-source q { color: var(--text-2); }
+.nl-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.nl-summary { display: grid; gap: 6px; padding: 14px 16px; border: 1px solid var(--accent-border); border-radius: 12px; background: var(--accent-soft); }
+.nl-sentence { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.nl-count { margin: 0; font-size: 12px; color: var(--text-2); line-height: 1.45; }
+.nl-messages:empty, .nl-assists:empty { display: none; }
+.nl-messages { display: grid; gap: 8px; }
+.nl-notes, .nl-warnings { margin: 0; padding: 10px 14px 10px 30px; display: grid; gap: 4px; border-radius: 10px; font-size: 12px; line-height: 1.45; }
+.nl-notes { background: var(--surface-2); color: var(--text-2); }
+.nl-warnings { border: 1px solid var(--warn-border); background: var(--warn-bg); color: var(--text); }
+.nl-assists { display: grid; gap: 10px; }
+.nl-assist { display: grid; gap: 8px; }
+.nl-assist-text { margin: 0; font-size: 12px; color: var(--text-2); line-height: 1.45; }
+.nl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.nl-sets { display: grid; gap: 12px; }
+.nl-pending { display: grid; gap: 8px; }
+.nl-editor { display: grid; gap: 10px; }
+.nl-confirm { padding: 12px 14px; border: 1px solid var(--warn-border); border-radius: 10px; background: var(--warn-bg); }
+.nl-confirm[hidden] { display: none; }
+
+@media (max-width: 590px) {
+  .nl-card { padding: 14px; }
+  .nl-sentence { font-size: 14px; }
+  .nl-summary { padding: 12px 14px; }
+}
+
+/* The dialog is long: keep Cancel and Add filter in view. */
+.modal-panel:has(.nl-preview) .form-actions { position: sticky; bottom: -24px; z-index: 2; margin: 12px -24px -24px; padding: 14px 24px; background: var(--surface); border-top: 1px solid var(--border-soft); }

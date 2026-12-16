@@ -1,0 +1,203 @@
+/* Settings, Import: the progress cards, the mail, contacts and calendar cards, and the pill in the sidebar. Flat surfaces, hairline borders, one accent. */
+
+.import-intro { max-width: 640px; }
+.static-body:has(> .import-card) { grid-template-columns: minmax(0, 1fr); }
+.import-jobs[hidden], .import-job [hidden], .import-pill[hidden], .import-result:empty { display: none; }
+
+/* ---------- Cards ---------- */
+.import-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; min-width: 0; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.import-card-head { display: flex; align-items: flex-start; gap: 14px; }
+.import-card-icon { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); color: var(--text-2); }
+.import-card-head h3 { margin: 0 0 2px; font-size: 15px; }
+.import-card-head p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.5; }
+.import-card [data-region] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.import-card [data-region]:empty { display: none; }
+.import-card .import-files { gap: 6px; }
+.import-step { margin: 4px 0 0; font-size: 13px; }
+.import-notes-list { display: grid; gap: 6px; margin: 0; padding: 10px 14px 10px 30px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface-2); color: var(--text-2); font-size: 12px; line-height: 1.55; }
+.import-unavailable b { color: var(--text-2); font-weight: 600; }
+.import-note { max-width: 640px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.import-notes { display: grid; gap: 8px; padding-top: 4px; border-top: 1px solid var(--border-soft); }
+.import-notes .import-note { padding-top: 8px; }
+.import-result { min-height: 18px; margin: 0; color: var(--text-2); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.import-result.is-error { color: var(--danger); }
+.import-result.is-ok { color: var(--green); }
+
+/* ---------- Mail: provider choice, steps, fields ---------- */
+.import-providers { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+@media (max-width: 590px) { .import-providers { grid-template-columns: minmax(0, 1fr); } }
+.import-provider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.import-provider:hover:not(:disabled) { background: var(--surface-hover); }
+.import-provider[aria-pressed='true'] { border-color: var(--accent-border); background: var(--accent-soft); }
+.import-provider:disabled { cursor: not-allowed; }
+.import-provider:disabled .import-monogram, .import-provider:disabled .import-provider-name { opacity: 0.55; }
+.import-provider-name { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.import-provider small { grid-column: 2; margin-top: -4px; color: var(--muted); font-size: 12px; line-height: 1.3; }
+.import-steps { display: grid; gap: 6px; margin: 0; padding-left: 20px; color: var(--text-2); font-size: 13px; line-height: 1.55; }
+.import-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; font-size: 13px; }
+.import-fields { display: grid; gap: 12px; max-width: 440px; }
+.import-custom { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 12px; }
+.import-host { grid-column: 1 / -1; }
+.import-check { margin-top: 4px; }
+.import-folders { margin: 0; padding: 0; border: 1px solid var(--border); border-radius: 10px; list-style: none; }
+.import-folders.is-long { max-height: 340px; overflow: auto; scroll-snap-type: y proximity; }
+.import-folders.is-long li { scroll-snap-align: start; }
+.import-card .btn:disabled, .import-card .btn:disabled:hover, .import-job .btn:disabled, .import-job .btn:disabled:hover { border-color: var(--border-soft); background: var(--surface-2); color: var(--muted-2); opacity: 1; cursor: not-allowed; transform: none; }
+.import-folders li + li { border-top: 1px solid var(--border-soft); }
+.import-folder { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 12px; padding: 10px 12px; cursor: pointer; }
+.import-folder:hover { background: var(--surface-hover); }
+.import-folder input { margin: 3px 0 0; accent-color: var(--accent); }
+.import-folder-name { font-size: 13px; overflow-wrap: anywhere; }
+.import-folder-main small { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; line-height: 1.4; }
+.import-folder-count { color: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.import-selected { margin: 0; color: var(--text-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.import-age { max-width: 260px; }
+.import-remove { max-width: 640px; }
+
+/* ---------- Contacts and calendar: drop zone, file list, target ---------- */
+.import-drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 22px 16px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  color: var(--text-2);
+  text-align: center;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.import-drop:hover, .import-drop:focus-within { border-color: var(--accent-border); background: var(--accent-soft); }
+.import-drop:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.import-drop b { color: var(--text); font-size: 13px; }
+.import-drop small { color: var(--muted); font-size: 12px; }
+.import-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.import-files { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.import-files:empty { display: none; }
+.import-file { display: flex; justify-content: space-between; gap: 12px; min-width: 0; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface-2); }
+.import-file-main { min-width: 0; }
+.import-file-main b { display: block; font-size: 13px; overflow-wrap: anywhere; }
+.import-file-main small { display: block; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.import-file-result { flex: 0 1 45%; color: var(--text-2); font-size: 12px; line-height: 1.5; text-align: right; overflow-wrap: anywhere; }
+.import-file[data-state='ok'] .import-file-result { color: var(--green); }
+.import-file[data-state='error'] .import-file-result { color: var(--danger); }
+.import-target { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; max-width: 560px; }
+
+/* ---------- Progress card ---------- */
+.import-jobs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.import-job { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; padding: 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.import-job-head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.import-job-title { flex: 1; min-width: 0; }
+.import-job-title b { display: block; font-size: 14px; }
+.import-job-title small { display: block; overflow: hidden; color: var(--muted); font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
+
+.import-monogram {
+  --tint: var(--job-gray);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--tint) 28%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--tint) 14%, transparent);
+  color: color-mix(in srgb, var(--tint) 60%, var(--text));
+  font-size: 15px;
+  font-weight: 700;
+}
+.import-monogram[data-provider='gmail'] { --tint: var(--job-red); }
+.import-monogram[data-provider='yahoo'] { --tint: var(--job-purple); }
+.import-monogram[data-provider='icloud'] { --tint: var(--job-blue); }
+.import-monogram[data-provider='fastmail'] { --tint: var(--job-green); }
+.import-monogram[data-provider='outlook'] { --tint: var(--job-amber); }
+
+.import-chip {
+  --tone: var(--job-gray);
+  flex: none;
+  padding: 1px 10px;
+  border: 1px solid color-mix(in srgb, var(--tone) 26%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 12%, transparent);
+  color: color-mix(in srgb, var(--tone) 55%, var(--text));
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.import-chip.is-blue { --tone: var(--job-blue); }
+.import-chip.is-green { --tone: var(--job-green); }
+.import-chip.is-red { --tone: var(--job-red); }
+
+.import-bar, .import-pill-bar { position: relative; overflow: hidden; border-radius: 999px; background: var(--surface-3); }
+.import-bar { height: 6px; }
+.import-bar-fill { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width 600ms var(--ease), background-color 300ms var(--ease); }
+.import-bar[data-tone='green'] .import-bar-fill { background: var(--green); }
+.import-bar[data-tone='red'] .import-bar-fill { background: var(--danger); }
+.import-bar[data-tone='gray'] .import-bar-fill { background: var(--muted-2); }
+/* Where animations are switched off (the Reduce motion setting, in theme.css), the working bar rests as a full, faint bar instead of a segment frozen at one end. */
+.is-indeterminate .import-bar-fill { position: absolute; top: 0; left: 0; width: 100%; opacity: 0.4; transition: none; animation: import-slide 1.5s var(--ease) infinite; }
+@keyframes import-slide { from { width: 34%; opacity: 1; transform: translateX(-100%); } to { width: 34%; opacity: 1; transform: translateX(300%); } }
+
+.import-stage { margin: 0; font-size: 13px; line-height: 1.5; }
+.import-counts, .import-meta { margin: 0; color: var(--text-2); font-size: 12px; font-variant-numeric: tabular-nums; }
+.import-meta { display: flex; flex-wrap: wrap; gap: 2px 14px; }
+.import-summary { display: flex; flex-wrap: wrap; margin: 0; padding: 9px 12px; border-radius: 8px; background: var(--surface-2); font-size: 13px; font-variant-numeric: tabular-nums; }
+.import-summary span + span::before { content: '\00b7'; margin: 0 8px; color: var(--muted); }
+.import-problem { padding: 12px 14px; border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); border-radius: 10px; background: color-mix(in srgb, var(--danger) 8%, transparent); }
+.import-problem b { display: block; font-size: 13px; }
+.import-problem p { margin: 4px 0 0; color: var(--text-2); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.import-evidence { margin-top: 8px; font-size: 12px; }
+.import-evidence summary { color: var(--text-2); cursor: pointer; }
+.import-evidence pre { max-height: 200px; margin: 8px 0 0; overflow: auto; font-family: var(--font-mono); font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.import-connection { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.import-job-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* ---------- Sidebar pill ---------- */
+.import-pill { display: grid; gap: 7px; padding: 9px 12px; border: 1px solid var(--accent-border); border-radius: 10px; background: var(--accent-soft); color: var(--text); font-size: 12px; transition: background-color 150ms var(--ease); }
+.import-pill:hover { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.import-pill-row { display: flex; justify-content: space-between; gap: 8px; min-width: 0; }
+.import-pill-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.import-pill-percent { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.import-pill-bar { height: 3px; background: color-mix(in srgb, var(--accent) 22%, transparent); }
+
+@media (max-width: 590px) {
+  .import-card { padding: 16px; }
+  .import-file { flex-direction: column; gap: 4px; }
+  .import-file-result { flex: none; text-align: left; }
+  .import-job { padding: 14px; }
+}
+
+/* Touch: every button, choice and field reaches 44px, on a narrow window and on a touch screen. The two queries are kept apart: the stylesheets' width queries must all be plain ones (test/web/text-prefs.test.js). */
+@media (max-width: 850px) {
+  .import-card .btn, .import-job .btn, .import-card .text-field, .import-provider, .import-folder, .import-links .inline-link, .import-evidence summary { min-height: 44px; }
+  .import-links .inline-link, .import-evidence summary { display: inline-flex; align-items: center; }
+  .import-folder { align-items: center; }
+  .import-folder input { width: 22px; height: 22px; margin: 0; }
+  .import-remove label { display: flex; align-items: center; min-height: 44px; }
+  .import-remove .switch::before { content: ''; position: absolute; inset: -11px -3px; }
+  .import-drop { min-height: 96px; align-content: center; }
+  .import-pill { min-height: 44px; align-content: center; }
+}
+@media (pointer: coarse) {
+  .import-card .btn, .import-job .btn, .import-card .text-field, .import-provider, .import-folder, .import-links .inline-link, .import-evidence summary { min-height: 44px; }
+  .import-links .inline-link, .import-evidence summary { display: inline-flex; align-items: center; }
+  .import-folder { align-items: center; }
+  .import-folder input { width: 22px; height: 22px; margin: 0; }
+  .import-remove label { display: flex; align-items: center; min-height: 44px; }
+  .import-remove .switch::before { content: ''; position: absolute; inset: -11px -3px; }
+  .import-drop { min-height: 96px; align-content: center; }
+  .import-pill { min-height: 44px; align-content: center; }
+}

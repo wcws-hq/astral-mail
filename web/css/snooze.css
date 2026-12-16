@@ -1,0 +1,36 @@
+/* Snooze and follow-up reminders: the time dialog. The Reminders screen shares the Scheduled screen's rows and reading pane (scheduled.css). */
+
+/* ---------- Time dialog ---------- */
+.snooze-dialog { display: grid; gap: 16px; }
+.snooze-lead { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.snooze-options { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.snooze-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.snooze-option:hover { background: var(--surface-hover); }
+.snooze-option:has(input[type='radio']:checked) { border-color: var(--accent-border); background: var(--accent-soft); }
+.snooze-option input[type='radio'] { margin: 0; accent-color: var(--accent); }
+.snooze-option-label { font-size: 14px; font-weight: 500; color: var(--text); }
+.snooze-option-time { color: var(--muted); font-size: 13px; text-align: right; }
+.snooze-custom { grid-template-columns: 1fr; gap: 12px; cursor: default; }
+.snooze-custom-label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.snooze-custom-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-left: 28px; }
+.snooze-custom-fields .text-field { min-width: 0; width: 100%; color-scheme: dark; }
+:root[data-theme='light'] .snooze-custom-fields .text-field { color-scheme: light; }
+.snooze-summary { margin: 0; min-height: 20px; font-size: 14px; line-height: 1.4; color: var(--text); }
+.snooze-summary.error { color: var(--danger); }
+.snooze-note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 590px) {
+  .snooze-option:not(.snooze-custom) { grid-template-columns: auto 1fr; }
+  .snooze-option-time { grid-column: 2; text-align: left; }
+  .snooze-custom-fields { padding-left: 0; }
+}

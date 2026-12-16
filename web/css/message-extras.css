@@ -1,0 +1,61 @@
+/* Message view extras: the tracker banner and its details, the unsubscribe banner, and the privacy report card. */
+
+/* Quiet banners: no tinted fill, just a hairline, so they do not compete with the message. */
+.banner.tracker-banner,
+.banner.unsub-banner { background: transparent; border-color: var(--border); margin-top: 8px; padding: 9px 12px; }
+.banner.tracker-banner .icon,
+.banner.unsub-banner .icon { color: var(--muted); }
+.banner.unsub-banner small { display: block; margin-top: 2px; font-size: 11px; color: var(--muted); }
+.banner.unsub-banner b { color: var(--text); font-weight: 650; }
+
+/* The details sit in the flow under the banner: a floating panel would be clipped by the narrow preview pane. */
+.tracker-popover {
+  margin-top: 6px; padding: 14px 16px 12px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  font-size: 12px; color: var(--text-2);
+}
+.tracker-popover h4 { margin: 12px 0 6px; font-size: 11px; font-weight: 650; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.tracker-popover h4:first-child { margin-top: 0; }
+.tracker-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; }
+.tracker-list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) auto; gap: 4px 12px; align-items: baseline; padding: 7px 0; border-top: 1px solid var(--border-soft); }
+.tracker-list li:first-child { border-top: 0; }
+.tracker-who { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.tracker-who small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+.tracker-what { min-width: 0; color: var(--text-2); }
+.tracker-what code { display: block; margin-top: 1px; font: 11px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); overflow-wrap: anywhere; }
+.tracker-state { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.tracker-more { display: block !important; color: var(--muted); }
+.tracker-params { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
+.param-chip { padding: 2px 8px; border: 1px solid var(--border); border-radius: 999px; font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--text-2); }
+.tracker-option { margin: 14px 0 4px; }
+.tracker-note { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+.tracker-foot { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+@media (max-width: 590px) {
+  .tracker-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .tracker-list .tracker-what { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Privacy report card in Settings. */
+.privacy-report h4 { margin: 20px 0 8px; font-size: 12px; font-weight: 650; color: var(--text); }
+.report-totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 4px; }
+.report-totals > div { padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.report-totals b { display: block; font-size: 22px; font-weight: 650; color: var(--text); font-variant-numeric: tabular-nums; }
+.report-totals span { font-size: 12px; color: var(--muted); }
+.report-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.report-rows li { display: grid; grid-template-columns: minmax(120px, 1.2fr) minmax(60px, 2fr) 90px; gap: 12px; align-items: center; padding: 7px 0; border-top: 1px solid var(--border-soft); font-size: 12px; }
+.report-rows li:first-child { border-top: 0; }
+.report-name { color: var(--text); overflow-wrap: anywhere; }
+.report-bar { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.report-bar i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.report-count { text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+.report-count small { font-size: 11px; color: var(--muted); }
+.report-rows .report-more { display: block; color: var(--muted); }
+.report-empty { margin: 16px 0; padding: 16px; border: 1px dashed var(--border); border-radius: 10px; color: var(--text-2); }
+.report-empty p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+.report-foot { display: flex; justify-content: flex-end; margin-top: 18px; }
+
+@media (max-width: 590px) {
+  .report-rows li { grid-template-columns: minmax(0, 1fr) 80px; }
+  .report-rows .report-bar { grid-column: 1 / -1; grid-row: 2; }
+}

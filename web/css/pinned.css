@@ -1,0 +1,38 @@
+/* ---- Pinned messages: the section at the top of a list, the pin on each row, the pin in the message toolbar ---- */
+
+/* The section: a heading that collapses it, then ordinary rows. It stays at the top of the scrolling list, capped so
+   it never takes more than part of the list; its own rows scroll inside the cap. */
+.pinned-section{position:sticky;top:0;z-index:2;display:flex;flex-direction:column;max-height:45%;border-bottom:1px solid var(--border);background:var(--surface-hover)}
+.mail-list{scroll-padding-top:var(--pinned-h,0px)}
+@media(max-width:1260px){.pinned-section{max-height:300px}}
+.pinned-head{display:flex;flex:none;align-items:center;gap:8px;width:100%;min-height:36px;padding:8px 16px;background:transparent;border:0;color:var(--text-2);font-size:12px;font-weight:600;text-align:left;cursor:pointer;transition:color 150ms var(--ease)}
+.pinned-head:hover{color:var(--text)}
+.pinned-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.pinned-chevron{display:inline-grid;transition:transform 150ms var(--ease)}
+.pinned-section.is-collapsed .pinned-chevron{transform:rotate(-90deg)}
+.pinned-glyph{display:inline-grid;color:var(--accent)}
+.pinned-count{margin-left:auto;font-size:11px;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.pinned-rows{min-height:0;overflow-y:auto;scrollbar-color:var(--surface-3) transparent;scrollbar-width:thin}
+.pinned-rows[hidden]{display:none}
+.pinned-rows .mail-row:last-child{border-bottom:0}
+.pinned-rest{padding:8px 16px;font-size:11px;font-weight:600;color:var(--muted);border-bottom:1px solid var(--border-soft)}
+.pinned-note{margin:0;padding:20px 16px;font-size:12px;color:var(--muted);text-align:center}
+
+/* The row's right edge: the star, with the pin under it. The pin is out of the flow, so a row keeps its height. */
+.mail-row-actions{position:relative;flex-shrink:0;margin:-2px -5px 0 0}
+.mail-row-actions .mail-star{margin:0}
+.mail-pin{position:absolute;top:100%;left:50%;display:grid;place-items:center;margin:1px 0 0;padding:3px;transform:translateX(-50%);background:none;border:0;border-radius:6px;color:var(--muted-2);opacity:0;transition:opacity 120ms var(--ease),color 120ms var(--ease)}
+.mail-row:is(:hover,:focus-visible,:focus-within) .mail-pin{opacity:1}
+.mail-pin:hover{color:var(--text)}
+.mail-pin:focus-visible{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+.mail-pin.is-pinned{opacity:1;color:var(--accent)}
+.mail-pin.is-pinned svg{fill:currentColor}
+@media(hover:none){.mail-pin:not(.is-pinned){display:none}}
+
+/* Compact rows are one line: the pin sits at the end of the line instead of under the star. */
+.mail-workspace[data-density='compact'] .mail-row-actions{display:contents}
+.mail-workspace[data-density='compact'] .mail-pin{position:static;order:3;margin:0;transform:none}
+
+/* In the message toolbar */
+.msg-toolbar .icon-button.is-pinned{color:var(--accent)}
+.msg-toolbar .icon-button.is-pinned svg{fill:currentColor}

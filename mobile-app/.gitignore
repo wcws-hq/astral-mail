@@ -1,0 +1,6 @@
+# Native projects come from `expo prebuild` and are never committed.
+ios/
+android/
+.expo/
+dist/
+coverage/

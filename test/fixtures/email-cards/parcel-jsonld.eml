@@ -1,0 +1,30 @@
+From: Northwind Store <shipping@northwind.example>
+To: Demo User <demo@example.test>
+Subject: Your Northwind order is on its way
+Date: Sat, 14 Nov 2026 07:45:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<script type="application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "ParcelDelivery",
+  "deliveryAddress": {
+    "@type": "PostalAddress",
+    "streetAddress": "Kastanienallee 12",
+    "addressLocality": "Berlin",
+    "postalCode": "10435",
+    "addressCountry": "DE"
+  },
+  "expectedArrivalUntil": "2026-11-18T18:00:00+01:00",
+  "carrier": { "@type": "Organization", "name": "ParcelPoint" },
+  "itemShipped": { "@type": "Product", "name": "Trailhead 28L backpack", "image": "https://cdn.northwind.example/img/trailhead-28.jpg" },
+  "partOfOrder": { "@type": "Order", "orderNumber": "114-2847561", "merchant": { "@type": "Organization", "name": "Northwind Store" } },
+  "trackingNumber": "PP-77120934DE",
+  "trackingUrl": "https://track.parcelpoint.example/PP-77120934DE",
+  "potentialAction": { "@type": "TrackAction", "target": "https://track.parcelpoint.example/PP-77120934DE" }
+}
+</script>
+<p>Your parcel has shipped.</p>
+</body></html>

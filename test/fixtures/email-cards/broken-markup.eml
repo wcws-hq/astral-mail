@@ -1,0 +1,14 @@
+From: Sloppy Shop <noreply@sloppy-shop.example>
+To: Demo User <demo@example.test>
+Subject: Your order (the markup is broken)
+Date: Fri, 13 Nov 2026 11:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><div><p>Thanks for ordering<div>
+<script type="application/ld+json">{ "@context": "https://schema.org", "@type": "Order", "orderNumber": "S-1", "merchant": { "@type": "Organization", "name": "Sloppy Shop" , }</script>
+<script type="application/ld+json">{ not json at all </script>
+<div itemscope itemtype="https://schema.org/Order"><span itemprop="orderNumber">S-2
+<span itemprop="seller" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">Sloppy Shop
+<div itemprop="acceptedOffer" itemscope itemtype="https://schema.org/Offer"><div itemprop="itemOffered" itemscope itemtype="https://schema.org/Product"><span itemprop="name">Mystery box</div>
+</body>

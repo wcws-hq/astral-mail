@@ -1,0 +1,62 @@
+From: Northwind Store <orders@northwind.example>
+To: Demo User <demo@example.test>
+Subject: Your Northwind order 114-2847561 is confirmed
+Date: Fri, 13 Nov 2026 09:12:44 +0000
+Message-ID: <order-114-2847561@northwind.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="nw-alt"
+
+--nw-alt
+Content-Type: text/plain; charset=utf-8
+
+Thanks for your order, Demo. Order 114-2847561 totals EUR 289.97.
+
+--nw-alt
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<html><body>
+<script type=3D"application/ld+json">
+{
+  "@context": "http://schema.org",
+  "@type": "Order",
+  "merchant": { "@type": "Organization", "name": "Northwind Store" },
+  "orderNumber": "114-2847561",
+  "orderStatus": "http://schema.org/OrderProcessing",
+  "orderDate": "2026-11-13T10:05:00+01:00",
+  "priceCurrency": "EUR",
+  "price": "289.97",
+  "acceptedOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Product",
+        "name": "Trailhead 28L backpack",
+        "sku": "TH-28-GRN",
+        "url": "https://www.northwind.example/p/trailhead-28",
+        "image": "https://cdn.northwind.example/img/trailhead-28.jpg"
+      },
+      "price": "129.99",
+      "priceCurrency": "EUR",
+      "eligibleQuantity": { "@type": "QuantitativeValue", "value": "2" }
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": { "@type": "Product", "name": "Merino hiking socks (3 pack)" },
+      "price": "29.99",
+      "priceCurrency": "EUR",
+      "eligibleQuantity": { "@type": "QuantitativeValue", "value": "1" }
+    }
+  ],
+  "url": "https://www.northwind.example/account/orders/114-2847561",
+  "potentialAction": {
+    "@type": "ViewAction",
+    "url": "https://www.northwind.example/account/orders/114-2847561",
+    "name": "View order"
+  }
+}
+</script>
+<h1>Thanks for your order, Demo</h1>
+<p>Order 114-2847561 totals EUR 289.97.</p>
+</body></html>
+--nw-alt--

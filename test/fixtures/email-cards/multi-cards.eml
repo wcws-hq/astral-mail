@@ -1,0 +1,42 @@
+From: Atlas Travel <trips@atlas-travel.example>
+To: Demo User <demo@example.test>
+Subject: Your trip to Lisbon: order and meetings
+Date: Fri, 13 Nov 2026 10:00:00 +0000
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="trip"
+
+--trip
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<script type="application/ld+json">
+[{"@context":"http://schema.org","@type":"Order","merchant":{"@type":"Organization","name":"Atlas Travel"},"orderNumber":"AT-88120","priceCurrency":"EUR","price":"612.40","orderStatus":"http://schema.org/OrderPaymentDue","acceptedOffer":{"@type":"Offer","itemOffered":{"@type":"Product","name":"City break package, 3 nights"},"price":"612.40","priceCurrency":"EUR","eligibleQuantity":{"@type":"QuantitativeValue","value":1}},"url":"https://www.atlas-travel.example/trips/AT-88120"},
+ {"@context":"http://schema.org","@type":"Order","merchant":{"@type":"Organization","name":"Atlas Travel"},"orderNumber":"AT-88121","priceCurrency":"EUR","price":"48.00","acceptedOffer":{"@type":"Offer","itemOffered":{"@type":"Product","name":"Airport transfer"},"price":"48.00","priceCurrency":"EUR"}}]
+</script>
+<p>Your trip is booked. Meetings are attached.</p>
+</body></html>
+--trip
+Content-Type: text/calendar; method=REQUEST; charset=utf-8
+
+BEGIN:VCALENDAR
+VERSION:2.0
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:transfer-briefing@atlas-travel.example
+DTSTART:{{day:+9}}T090000Z
+DTEND:{{day:+9}}T093000Z
+SUMMARY:Airport transfer briefing
+ORGANIZER;CN=Atlas Travel:mailto:trips@atlas-travel.example
+ATTENDEE;CN=Demo User;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:demo@example.test
+END:VEVENT
+BEGIN:VEVENT
+UID:city-walk@atlas-travel.example
+DTSTART;VALUE=DATE:{{day:+10}}
+DTEND;VALUE=DATE:{{day:+11}}
+SUMMARY:Guided city walk
+LOCATION:Praça do Comércio
+ORGANIZER;CN=Atlas Travel:mailto:trips@atlas-travel.example
+ATTENDEE;CN=Demo User;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:demo@example.test
+END:VEVENT
+END:VCALENDAR
+--trip--

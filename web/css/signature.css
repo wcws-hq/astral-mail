@@ -1,0 +1,55 @@
+/* Signature designer, the design list in Settings and the composer's Signature menu. Email previews are always on white: that is where they are read. */
+.modal-panel:has(.sig-designer) { width: min(1120px, 100%); }
+.modal-panel:has(.sig-designer) .form-actions { position: sticky; bottom: -24px; z-index: 2; margin: 12px -24px -24px; padding: 14px 24px; background: var(--surface); border-top: 1px solid var(--border-soft); }
+.sig-designer { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 28px; align-items: start; }
+.sig-form { display: grid; gap: 22px; min-width: 0; }
+.sig-group { display: grid; gap: 10px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.sig-group legend { padding: 0; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--text); }
+.sig-group .field { margin: 0; }
+.sig-side { display: grid; gap: 16px; min-width: 0; position: sticky; top: 0; }
+.sig-preview { min-height: 150px; padding: 22px; overflow: auto; border: 1px solid var(--border); border-radius: 14px; background: #ffffff; color: #222222; }
+.sig-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sig-card { position: relative; display: grid; align-content: start; gap: 2px; min-width: 0; padding: 8px; border: 1px solid var(--border); border-radius: 12px; cursor: pointer; transition: border-color 150ms var(--ease), background-color 150ms var(--ease); }
+.sig-card:hover { border-color: var(--accent); }
+.sig-card:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.sig-card:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sig-card input { position: absolute; opacity: 0; pointer-events: none; }
+.sig-card b { margin-top: 6px; font-size: 12px; }
+.sig-card small { font-size: 11px; line-height: 1.35; color: var(--muted); }
+.sig-card-preview { display: block; height: 300px; overflow: hidden; padding: 12px; border-radius: 20px; background: #ffffff; zoom: 0.34; pointer-events: none; }
+.sig-card-preview > table { width: 540px; }
+.sig-accents { display: flex; flex-wrap: wrap; gap: 8px; }
+.sig-accent { position: relative; display: grid; place-items: center; width: 28px; height: 28px; cursor: pointer; }
+.sig-accent input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sig-accent > span { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); }
+.sig-accent:has(input:checked) > span { border-color: var(--surface); outline: 2px solid var(--accent); }
+.sig-accent:has(input:focus-visible) > span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sig-accent-custom > span { display: grid; place-items: center; background: var(--surface-2); color: var(--muted); }
+.sig-picture { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); }
+[data-pictures] { display: grid; gap: 8px; }
+[data-pictures] .field-hint, [data-pictures] .notice { margin: 0; }
+.sig-picture.is-dragging { border-style: dashed; border-color: var(--accent); background: var(--accent-soft); }
+.sig-thumb { display: grid; place-items: center; width: 44px; height: 44px; overflow: hidden; border-radius: 8px; background: #ffffff; color: var(--muted); }
+.sig-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.sig-picture-text { display: grid; gap: 2px; min-width: 0; }
+.sig-picture-text b { font-size: 12px; }
+.sig-picture-text small { font-size: 11px; color: var(--muted); }
+.sig-picture-actions { display: flex; gap: 6px; }
+.sig-library-thumb { display: grid; place-items: center; flex: none; width: 44px; height: 44px; overflow: hidden; border-radius: 8px; background: #ffffff; }
+.sig-library-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.sig-design-row { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.sig-design-item { align-items: center; }
+.sig-design-thumb { display: block; flex: none; width: 560px; height: 300px; overflow: hidden; padding: 12px; border: 2px solid var(--border-soft); border-radius: 30px; background: #ffffff; zoom: 0.28; pointer-events: none; }
+.sig-design-thumb > table { width: 540px; }
+.signature-popover { width: 340px; }
+.menu-popover .sig-choice { grid-template-columns: 1fr; }
+.sig-pop-thumb { display: block !important; width: 760px; max-width: none !important; height: 190px; overflow: hidden; padding: 12px; border: 2px solid var(--border-soft); border-radius: 16px; background: #ffffff; zoom: 0.4; white-space: normal !important; pointer-events: none; }
+.sig-pop-thumb > table { width: 540px; }
+@media (max-width: 900px) {
+  .sig-designer { grid-template-columns: minmax(0, 1fr); }
+  .sig-side { position: static; order: -1; }
+  .sig-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* The editors are dark in the dark theme, and a signature is made for a white page: it keeps one of its own while it is edited. */
+:is(#composeEditor, .rich-body) table[role='presentation'][width='540'] { margin: 12px; background: #ffffff; color: #222222; box-shadow: 0 0 0 12px #ffffff; }

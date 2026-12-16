@@ -1,0 +1,26 @@
+# dependencies and build output
+node_modules/
+dist/
+coverage/
+
+# secrets: never commit real values, only .env.example
+.env
+.env.*
+!.env.example
+*.p8
+*.pem
+google-services.json
+GoogleService-Info.plist
+
+# local tooling
+.DS_Store
+*.log
+!test/fixtures/**/*.log
+
+# the mobile app is its own project: its dependencies and generated native projects are never committed
+mobile-app/node_modules/
+mobile-app/.expo/
+mobile-app/ios/
+mobile-app/android/
+mobile-app/dist/
+mobile-app/coverage/

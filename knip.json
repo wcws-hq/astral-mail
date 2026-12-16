@@ -1,0 +1,20 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "entry": [
+    "server/email-cards/reader-thread.ts",
+    "dev/*.ts",
+    "dev/mock/*.ts",
+    "test/**/*.test.{ts,js}",
+    "e2e/*.e2e.js",
+    "web/js/app.js",
+    "web/js/login.js",
+    "web/js/views/*/index.js",
+    "web/js/views/mail/cards/types/*.js",
+    "web/sw.js"
+  ],
+  "project": ["server/**/*.ts", "dev/**/*.ts", "test/**/*.{ts,js}", "web/js/**/*.js", "e2e/**/*.js"],
+  "ignoreUnresolved": ["../../../vendor/dompurify/purify.es.mjs"],
+  "ignoreDependencies": ["@fontsource-variable/inter", "dompurify"],
+  "ignoreBinaries": ["openssl"],
+  "ignore": ["mobile-app/**"]
+}

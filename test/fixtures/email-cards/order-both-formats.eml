@@ -1,0 +1,23 @@
+From: Brightside Books <hello@brightside-books.example>
+To: Demo User <demo@example.test>
+Subject: Order confirmation BB-5521 (markup in both formats)
+Date: Fri, 13 Nov 2026 07:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Order","merchant":{"@type":"Organization","name":"Brightside Books"},"orderNumber":"BB-5521","priceCurrency":"GBP","price":"34.50","acceptedOffer":[{"@type":"Offer","itemOffered":{"@type":"Product","name":"The Quiet Orbit (hardback)"},"price":"34.50","priceCurrency":"GBP"}],"url":"https://www.brightside-books.example/orders/BB-5521"}
+</script>
+<div itemscope itemtype="https://schema.org/Order">
+  <span itemprop="merchant" itemscope itemtype="https://schema.org/Organization"><span itemprop="name">Brightside Books</span></span>
+  Order <span itemprop="orderNumber">BB-5521</span>
+  <meta itemprop="priceCurrency" content="GBP"/><meta itemprop="price" content="34.50"/>GBP 34.50
+  <div itemprop="acceptedOffer" itemscope itemtype="https://schema.org/Offer">
+    <div itemprop="itemOffered" itemscope itemtype="https://schema.org/Product"><span itemprop="name">The Quiet Orbit (hardback)</span></div>
+    <meta itemprop="price" content="34.50"/><meta itemprop="priceCurrency" content="GBP"/>
+  </div>
+  <a itemprop="url" href="https://www.brightside-books.example/orders/BB-5521">View your order</a>
+</div>
+<p>Thanks for your order.</p>
+</body></html>

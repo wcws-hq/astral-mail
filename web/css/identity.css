@@ -1,0 +1,6 @@
+/* The "Verify this address" step of the identity dialog (web/js/views/settings/identity-verify.js). */
+.verify-box { display: grid; gap: 10px; padding: 14px; border: 1px solid var(--border-soft); border-radius: 12px; background: var(--surface-2); }
+.verify-box .field-label, .verify-box .field-hint, .verify-box .field-error { margin: 0; }
+.verify-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.verify-code { width: 11ch; min-width: 0; text-align: center; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; }
+.verify-done { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 12px; color: var(--text-2); }

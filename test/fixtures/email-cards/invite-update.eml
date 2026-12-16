@@ -1,0 +1,78 @@
+From: Sophie Moore <sophie@copperfield.example>
+To: Demo User <demo@example.test>
+Subject: Updated invitation: Quarterly planning @ {{date:+3}} 15:00 (Europe/Berlin)
+Date: Fri, 13 Nov 2026 08:15:30 +0000
+Message-ID: <quarterly-planning-2204@copperfield.example-2@copperfield.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="mix-1"
+
+--mix-1
+Content-Type: multipart/alternative; boundary="alt-1"
+
+--alt-1
+Content-Type: text/plain; charset=utf-8
+
+Quarterly planning has changed. Please check the new time.
+
+--alt-1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Quarterly planning has changed. Please check the new time.</p></body></html>
+
+--alt-1
+Content-Type: text/calendar; charset=utf-8; method=REQUEST
+
+BEGIN:VCALENDAR
+PRODID:-//Copperfield//Calendar 4.1//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:quarterly-planning-2204@copperfield.example
+SEQUENCE:2
+DTSTAMP:{{day:+0}}T081500Z
+DTSTART;TZID=Europe/Berlin:{{day:+3}}T150000
+DTEND;TZID=Europe/Berlin:{{day:+3}}T160000
+SUMMARY:Quarterly planning
+LOCATION:Studio B\, Kastanienallee 12\, Berlin
+ORGANIZER;CN=Sophie Moore:mailto:sophie@copperfield.example
+ATTENDEE;CN=Sophie Moore;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:sophie@copperfield.example
+ATTENDEE;CN=Demo User;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;RSVP=TRUE:mailto:demo@example.test
+ATTENDEE;CN=Noah Williams;PARTSTAT=TENTATIVE;ROLE=REQ-PARTICIPANT:mailto:noah@atlascreative.example
+ATTENDEE;CN=Maya Chen;PARTSTAT=DECLINED;ROLE=OPT-PARTICIPANT:mailto:maya@pixelworks.example
+RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,TH;COUNT=8
+DESCRIPTION:Time and place changed. Dial in: https://acme.zoom.us/j/84129930012?pwd=abc123
+END:VEVENT
+END:VCALENDAR
+
+--alt-1--
+
+--mix-1
+Content-Type: application/ics; name="invite.ics"
+Content-Disposition: attachment; filename="invite.ics"
+Content-Transfer-Encoding: 7bit
+
+BEGIN:VCALENDAR
+PRODID:-//Copperfield//Calendar 4.1//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:quarterly-planning-2204@copperfield.example
+SEQUENCE:2
+DTSTAMP:{{day:+0}}T081500Z
+DTSTART;TZID=Europe/Berlin:{{day:+3}}T150000
+DTEND;TZID=Europe/Berlin:{{day:+3}}T160000
+SUMMARY:Quarterly planning
+LOCATION:Studio B\, Kastanienallee 12\, Berlin
+ORGANIZER;CN=Sophie Moore:mailto:sophie@copperfield.example
+ATTENDEE;CN=Sophie Moore;PARTSTAT=ACCEPTED;ROLE=CHAIR:mailto:sophie@copperfield.example
+ATTENDEE;CN=Demo User;PARTSTAT=NEEDS-ACTION;ROLE=REQ-PARTICIPANT;RSVP=TRUE:mailto:demo@example.test
+ATTENDEE;CN=Noah Williams;PARTSTAT=TENTATIVE;ROLE=REQ-PARTICIPANT:mailto:noah@atlascreative.example
+ATTENDEE;CN=Maya Chen;PARTSTAT=DECLINED;ROLE=OPT-PARTICIPANT:mailto:maya@pixelworks.example
+RRULE:FREQ=WEEKLY;INTERVAL=2;BYDAY=TU,TH;COUNT=8
+DESCRIPTION:Time and place changed. Dial in: https://acme.zoom.us/j/84129930012?pwd=abc123
+END:VEVENT
+END:VCALENDAR
+
+--mix-1--

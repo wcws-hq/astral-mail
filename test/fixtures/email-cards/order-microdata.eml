@@ -1,0 +1,34 @@
+From: Fjord Outfitters <receipts@fjord-outfitters.example>
+To: Demo User <demo@example.test>
+Subject: Receipt for order A-90417 from Fjord Outfitters
+Date: Thu, 12 Nov 2026 18:40:00 +0000
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<div itemscope itemtype="http://schema.org/Order">
+  <div itemprop="seller" itemscope itemtype="http://schema.org/Organization">
+    <meta itemprop="name" content="Fjord Outfitters"/>
+  </div>
+  <meta itemprop="orderNumber" content="A-90417"/>
+  <link itemprop="orderStatus" href="http://schema.org/OrderDelivered"/>
+  <meta itemprop="orderDate" content="2026-11-02T08:30:00Z"/>
+  <meta itemprop="priceCurrency" content="NOK"/>
+  <meta itemprop="price" content="1 249,00"/>
+  <div itemprop="acceptedOffer" itemscope itemtype="http://schema.org/Offer">
+    <div itemprop="itemOffered" itemscope itemtype="http://schema.org/Product">
+      <meta itemprop="name" content="Fleece pullover, slate"/>
+      <link itemprop="image" href="http://img.fjord-outfitters.example/fleece-slate.png"/>
+    </div>
+    <meta itemprop="price" content="1249.00"/>
+    <meta itemprop="priceCurrency" content="NOK"/>
+    <div itemprop="eligibleQuantity" itemscope itemtype="http://schema.org/QuantitativeValue">
+      <meta itemprop="value" content="1"/>
+    </div>
+  </div>
+  <div itemprop="potentialAction" itemscope itemtype="http://schema.org/ViewAction">
+    <link itemprop="target" href="https://www.fjord-outfitters.example/orders/A-90417"/>
+  </div>
+</div>
+<p>Your order has arrived. Thank you for shopping with us.</p>
+</body></html>

@@ -1,0 +1,429 @@
+/*
+ * Entry stylesheet. The component stylesheets load into a lower "base" layer, so every rule in this file wins
+ * over them without specificity tricks. This file holds the visual system: one graphite neutral ramp, one blue
+ * accent, one typeface, flat surfaces, quiet depth.
+ * The imports are relative on purpose: the server serves this folder under a prefix of its own for every deployment.
+ */
+@import url('fonts.css');
+@import url('app.css') layer(base);
+@import url('core.css') layer(base);
+@import url('mail.css') layer(base);
+@import url('settings.css') layer(base);
+@import url('calendar.css') layer(base);
+@import url('scheduled.css') layer(base);
+@import url('overview.css') layer(base);
+@import url('folders.css') layer(base);
+@import url('productivity.css') layer(base);
+@import url('passkeys.css') layer(base);
+@import url('pinned.css') layer(base);
+@import url('message-extras.css') layer(base);
+@import url('security.css') layer(base);
+@import url('contact-card.css') layer(base);
+@import url('snooze.css') layer(base);
+@import url('nl-rules.css') layer(base);
+@import url('sharing.css') layer(base);
+/* The Modern mail screen is not in a layer, so it wins over the base layer; every rule is scoped to [data-style='modern'] to out-rank this file. */
+@import url('modern-mail.css');
+/* The attachment cards, chips and viewer: also outside the layer, so the theme's own rules for buttons and links do not restyle them. */
+@import url('attachments.css');
+/* The email cards (an invitation or an order above a message) and their colour palette: outside the layer for the same reason. */
+@import url('email-cards.css');
+/* Label chips, the label panel and Settings, Labels: also outside the layer, so they win over the theme's restyling of .mail-tag. */
+@import url('labels.css');
+/* The status chips of the Scheduled and Reminders screens: outside the layer for the same reason. */
+@import url('job-chips.css');
+/* The signature designer and the composer's Signature menu: outside the layer for the same reason. */
+@import url('signature.css');
+/* The identity dialog's address verification step: outside the layer for the same reason. */
+@import url('identity.css');
+/* Settings, Import: outside the layer for the same reason, so its disabled buttons win over the theme's button colours. */
+@import url('import.css');
+
+/* ---------- Tokens: dark (default) ---------- */
+:root {
+  --bg: #141415;
+  --sidebar: #0f0f10;
+  --surface: #19191b;
+  --surface-2: #232325;
+  --surface-3: #2b2b2e;
+  --surface-hover: #202022;
+  --border: rgba(237, 237, 237, 0.1);
+  --border-soft: rgba(237, 237, 237, 0.07);
+  --text: #ededed;
+  --text-2: #a1a1a6;
+  --muted: #85858b;
+  --muted-2: #6f6f75;
+  --accent: #7ba3f5;
+  --accent-hover: #93b4f7;
+  --accent-deep: #5b86dc;
+  --accent-soft: rgba(123, 163, 245, 0.12);
+  --accent-border: rgba(123, 163, 245, 0.3);
+  --pink: #c98aa6;
+  --cyan: #6db5c4;
+  --green: #4cc38a;
+  --orange: #d29a5c;
+  --danger: #e5484d;
+  --input: #19191b;
+  --topbar: #141415;
+  --shadow: none;
+  --elevated-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --radius: 12px;
+  --radius-lg: 14px;
+  --sidebar-width: 256px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+}
+
+:root[data-theme='light'] {
+  --bg: #fafafa;
+  --sidebar: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --surface-3: #ebebed;
+  --surface-hover: #f4f4f5;
+  --border: rgba(23, 23, 23, 0.1);
+  --border-soft: rgba(23, 23, 23, 0.07);
+  --text: #171717;
+  --text-2: #525252;
+  --muted: #737373;
+  --muted-2: #8a8a8a;
+  --accent: #2f5fd0;
+  --accent-hover: #264fb3;
+  --accent-deep: #264fb3;
+  --accent-soft: rgba(47, 95, 208, 0.08);
+  --accent-border: rgba(47, 95, 208, 0.25);
+  --pink: #a65b7e;
+  --cyan: #2a7f90;
+  --green: #16a34a;
+  --orange: #b0702f;
+  --danger: #dc2626;
+  --input: #ffffff;
+  --topbar: #fafafa;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --elevated-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+/* ---------- Type: one family, weights 400 and 500, sentence case ---------- */
+html, body, button, input, select, textarea {
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-feature-settings: 'cv11', 'ss03';
+}
+body * {
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  font-family: inherit;
+  box-shadow: none;
+}
+h1, h2, h3, h4, b, strong, th, label, legend, .btn, .nav-link, .filter-chip, .field-label, .compose-top b,
+.profile-info b, .agenda-details b, .settings-row b, .mail-from, .mail-subject, .brand-type, .modal-head h3,
+.heading-title h1, .dock-link, .calendar-event-chip, .mail-tag, .contact-pill {
+  font-weight: 500;
+}
+.mail-row.unread :is(.mail-from, .mail-subject) { font-weight: 600; }
+h1 { letter-spacing: -0.01em; }
+code, pre, kbd, time, .mail-time, .nav-count, .key-hint, .storage-head, .status-dot + span {
+  font-variant-numeric: tabular-nums;
+}
+.nav-count, .key-hint, .mail-time, .storage-panel, .heading-badge { font-family: var(--font-mono); }
+
+/* Section labels were written in capitals; show them in sentence case. */
+.nav-label, .side-label, .login-eyebrow, .eyebrow, .settings-nav .nav-label {
+  text-transform: lowercase;
+  font-size: 12px;
+  color: var(--muted);
+}
+.nav-label::first-letter, .side-label::first-letter { text-transform: uppercase; }
+
+/* ---------- Spacing and shell ---------- */
+.topbar { height: 64px; backdrop-filter: none; }
+.page-inner { padding: 24px 32px 32px; }
+.page-heading { margin-bottom: 24px; }
+.heading-title h1 { font-size: 28px; line-height: 1.15; }
+.nav-label { padding: 0 16px; margin: 24px 0 8px; }
+.nav-link { height: 36px; margin: 2px 8px; border-radius: 8px; gap: 12px; color: var(--text-2); }
+.nav-link:hover { background: var(--surface-hover); color: var(--text); }
+.nav-link.active { background: var(--surface-2); color: var(--text); }
+.nav-link.active::before { background: var(--accent); }
+.nav-count, .nav-count.strong, .nav-link.active .nav-count.strong {
+  background: transparent;
+  color: var(--muted);
+  padding: 0;
+  font-size: 12px;
+}
+.nav-link.active .nav-count, .nav-count.strong { color: var(--accent); }
+.sidebar { padding: 20px 8px 12px; }
+.sidebar-bottom { gap: 8px; }
+
+/* ---------- Brand: flat mark, plain wordmark ---------- */
+.brand-symbol {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #0f0f10;
+}
+:root[data-theme='light'] .brand-symbol { color: #fff; }
+.brand-symbol svg { width: 20px; height: 20px; }
+.brand-type, .mobile-brand { font-size: 17px; letter-spacing: 0; }
+.brand { padding: 0 8px 24px; }
+
+/* ---------- Surfaces and controls ---------- */
+.surface-card, .mail-list-card, .mail-preview-card, .metric, .calendar-card, .settings-card, .contact-main,
+.agenda-card, .insight-card, .compose-card, .message-page-card, .profile-card, .storage-panel {
+  border-radius: 14px;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.btn, .search-box, .text-field, .icon-button, .compose-field-action, select.text-field { border-radius: 8px; }
+.btn { box-shadow: none; transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease); }
+.btn:hover { background: var(--surface-hover); }
+.btn.primary {
+  background: var(--text);
+  color: var(--bg);
+  border-color: transparent;
+}
+.btn.primary:hover { background: var(--text-2); transform: none; color: var(--bg); }
+.btn.soft { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
+.btn.ghost { background: transparent; }
+.btn:active { transform: scale(0.98); }
+.sidebar-compose {
+  height: 36px;
+  margin: 0 8px 16px;
+  border-radius: 8px;
+  background: var(--text);
+  color: var(--bg);
+  border: 0;
+  transition: background-color 150ms var(--ease);
+}
+.sidebar-compose:hover { background: var(--text-2); transform: none; }
+.sidebar-compose .icon { color: var(--bg); }
+.icon-button { transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.icon-button:hover { background: var(--surface-hover); color: var(--text); }
+.search-box { height: 36px; background: var(--surface); }
+.key-hint { border-radius: 4px; font-size: 11px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.text-field:focus, .search-box:focus-within { border-color: var(--accent); }
+
+.heading-badge, .mail-tag, .contact-pill, .sample-badge {
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-size: 12px;
+}
+.storage-track { height: 4px; background: var(--surface-3); border-radius: 2px; }
+.storage-track span { background: var(--accent); border-radius: 2px; }
+.storage-panel { background: transparent; border: 0; padding: 4px 8px; }
+.profile-card { background: transparent; border-color: var(--border-soft); }
+.profile-card:hover { background: var(--surface-hover); }
+.metric-icon, .metric-icon.cyan, .metric-icon.pink { background: var(--surface-2); color: var(--text-2); border-radius: 8px; }
+.switch:checked { background: var(--accent); }
+.mini-banner { display: none; }
+
+/* ---------- Avatars: flat, muted ---------- */
+.avatar {
+  background: #5f6a8f;
+  color: #fff;
+  border-radius: 10px;
+  font-size: 12px;
+}
+.avatar.sage { background: #3f7d73; }
+.avatar.coral { background: #a85a52; }
+.avatar.blue { background: #4a76b8; }
+.avatar.yellow { background: #8a6d2b; }
+.avatar.purple { background: #66628f; }
+.avatar.mint { background: #3b7f63; }
+.avatar.charcoal { background: #4a4a50; }
+.avatar.large { border-radius: 12px; }
+.avatar.xlarge { border-radius: 14px; }
+
+/* ---------- Lists, rows and states ---------- */
+.mail-row { padding: 16px; border-radius: 0; transition: background-color 120ms var(--ease); }
+.mail-row:hover { background: var(--surface-hover); }
+.mail-row.selected { background: var(--surface-2); }
+.mail-row.selected::before { background: var(--accent); }
+.mail-row.unread .mail-from::before { background: var(--accent); }
+.filter-chip.active { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+.modal-panel, .menu-popover, .toast { border-radius: 14px; box-shadow: var(--elevated-shadow); }
+.modal-backdrop, .sidebar-scrim { backdrop-filter: none; background: rgba(0, 0, 0, 0.55); }
+.mobile-dock { backdrop-filter: none; background: var(--topbar); }
+.dock-compose { background: var(--text); color: var(--bg); box-shadow: none; }
+.empty-icon { background: var(--surface-2); color: var(--text-2); border-radius: 10px; }
+
+/* ---------- Server status (signature) ---------- */
+.server-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted-2); flex-shrink: 0; }
+.server-status[data-state='ready'] .status-dot { background: var(--green); }
+.server-status[data-state='down'] .status-dot { background: var(--danger); }
+
+/* ---------- Login: quiet, no color wash ---------- */
+.login-showcase { background: var(--sidebar); }
+.login-showcase::before, .login-showcase::after { display: none; }
+.login-showcase .brand-type { color: var(--text); }
+.showcase-center h1 { font-size: 44px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; color: var(--text); }
+.showcase-center h1 span { background: none; color: inherit; }
+.showcase-center p { color: var(--text-2); }
+.showcase-footer { color: var(--muted); }
+.mock-brand-dot { background: var(--accent); border-radius: 6px; }
+.mock-nav-line { background: var(--surface-3); }
+.mock-nav-line.active { background: var(--text-2); }
+.mock-mail { border-bottom-color: var(--border-soft); }
+.mock-mail-avatar { background: var(--surface-3); border-radius: 8px; }
+.login-preview { box-shadow: none; border-color: var(--border); background: var(--surface); }
+.login-preview-nav, .login-preview-main { background: transparent; }
+.login-form-wrap h2 { font-size: 28px; font-weight: 500; letter-spacing: -0.01em; }
+.login-submit { height: 44px; }
+.theme-preview.system { background: linear-gradient(90deg, #fafafa 50%, #141415 50%); }
+
+/* ---------- Motion: one curve, nothing loops except real loading ---------- */
+/* Settings, Display, Reduce motion: data-motion is "system" (follow the device), "on" or "off". Without the attribute
+   (the sign-in page) the device decides. JS that scrolls smoothly asks for "auto", which follows scroll-behavior. */
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='off']) *, :root:not([data-motion='off']) *::before, :root:not([data-motion='off']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+:root[data-motion='on'] *, :root[data-motion='on'] *::before, :root[data-motion='on'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- Folder tree alignment ---------- */
+.nav-folder { padding-left: calc(8px + var(--depth, 0) * 10px); }
+/* A grid column sized to its widest row let one long folder name stretch every row past the sidebar; the names ellipsize instead. */
+.nav-group, .nav-account, .nav-group-body { grid-template-columns: minmax(0, 1fr); }
+.nav-folder .nav-link { margin: 2px 8px 2px 0; }
+.nav-folder:not(:has(.tree-toggle)) .tree-toggle-space { display: none; }
+.nav-folder .nav-link.active::before { left: -8px; }
+input:focus-visible, textarea:focus-visible { outline-offset: 0; border-radius: 6px; }
+
+/* Login preview: same flat palette as the app */
+.login-preview { transform: none; }
+.mock-top span { background: var(--surface-3); }
+.mock-top i { background: var(--accent); }
+.mock-lines i { background: var(--surface-3); }
+.showcase-footer .icon { color: var(--muted); }
+
+/* Quoted mail inside the editor must not be able to paint outside it. */
+.editor { contain: paint; }
+
+/* Nothing in the interface is set below 11px (these were 9 to 10px). */
+small, h4, th, .mail-time, .chip-time, .storage-label, .calendar-weeknum, .calendar-weekday, .calendar-event-chip,
+.calendar-overflow, .tg-day-name, .tg-corner, .books-label, .filter-label, .list-footer, .th-sort, .mail-row span,
+.calendar-event-chip span, .nav-sub-label span, .tg-rail span, .dock-link, .thread-toggle, .preview-label, .calendar-legend,
+.calendar-day .day-number, .theme-option b, .theme-option small, .metric p, .metric small, .mail-tag {
+  font-size: 11px;
+}
+.mail-row .avatar { font-size: 12px; }
+
+/* The fixed pink used for danger buttons and error text is under 2.5:1 on the light theme; use the theme's red there. */
+:root[data-theme='light'] :is(.btn.danger, .form-error, .field-error, .modal-error, .recipient-error, .partstat.declined) { color: var(--danger); }
+:root[data-theme='light'] .btn.danger { border-color: color-mix(in srgb, var(--danger) 45%, transparent); background: color-mix(in srgb, var(--danger) 8%, transparent); }
+
+/* The account button is just the avatar: no separate hover box behind it. */
+.topbar .icon-button:has(.top-avatar) { width: 36px; height: 36px; padding: 0; border: 0; background: transparent; border-radius: 10px; }
+.topbar .icon-button:has(.top-avatar):hover { background: transparent; }
+.top-avatar { width: 36px; height: 36px; margin: 0; transition: opacity 150ms var(--ease); }
+.topbar .icon-button:hover .top-avatar { opacity: 0.85; }
+
+/* Active folder marker sits on the row's outer edge, clear of the expand arrow, at every nesting depth. */
+.nav-folder .nav-link.active::before { display: none; }
+.nav-folder.is-active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+/* ---------- Text size: a page zoom ---------- */
+/* Settings, Display, Text size sets --ui-zoom (core/ui-scale.js). Viewport units come out larger by the zoom, so every
+   vh and vw in the stylesheets is divided by it. Width breakpoints are moved by core/ui-scale.js. */
+html { zoom: var(--ui-zoom, 1); }
+/* A phone at a large text size is under 360 CSS pixels wide: give the page its width back, keep the brand to its mark and let the sender fill its own line. */
+@media (max-width: 360px) {
+  .page-inner { padding-left: 16px; padding-right: 16px; }
+  .mobile-brand > span:last-child { display: none; }
+  .compose-field:has(.from-select) { padding-top: 10px; }
+  .compose-field select.from-select { flex-basis: 100%; }
+}
+
+/* ---------- Message text: Settings, Display, Message text ---------- */
+/* The composer was always a little smaller and airier than a message, and stays so at the default choices. */
+.editor, .plain-editor {
+  font-family: var(--msg-font, inherit);
+  font-size: calc(13px * var(--msg-scale, 1));
+  line-height: calc(var(--msg-leading, 1.6) + 0.25);
+  letter-spacing: var(--msg-tracking, 0);
+}
+.editor * { letter-spacing: inherit; }
+/* The composer shows the message as it will be read: bold is bold, also for text nested in it. The browser's own Bold command
+   reads this weight to know whether the caret is in bold text, so with the interface weight of 500 it could not turn bold off. */
+.editor :is(b, strong) { font-weight: 700; }
+.editor :is(b, strong) * { font-weight: inherit; }
+/* The sample in Settings, Display shows a message as it will be read. */
+.type-preview { font-family: var(--msg-font, inherit); letter-spacing: var(--msg-tracking, 0); }
+
+/* ---------- Higher contrast: Settings, Display, Higher contrast ---------- */
+/* Text colors below are at least 7:1 on every surface of their theme, the other colors 4.5:1, and borders 3:1. */
+:root[data-contrast='high'] {
+  --text: #ffffff;
+  --text-2: #f1f1f3;
+  --muted: #cbcbd1;
+  --muted-2: #b8b8bf;
+  --border: #9a9aa1;
+  --border-soft: #6d6d74;
+  --pink: #e8a9c4;
+  --cyan: #8fd3e0;
+  --green: #62dba2;
+  --orange: #eab374;
+  --danger: #ff8a8e;
+}
+:root[data-theme='light'][data-contrast='high'] {
+  --text: #000000;
+  --text-2: #1c1c1f;
+  --muted: #3f3f45;
+  --muted-2: #47474d;
+  --border: #5c5c63;
+  --border-soft: #85858c;
+  --pink: #86365d;
+  --cyan: #165f6d;
+  --green: #0f6a32;
+  --orange: #7d4f10;
+  --danger: #a31515;
+}
+:root[data-contrast='high'] :focus-visible { outline-width: 3px; }
+:root[data-contrast='high'] ::placeholder { color: var(--muted); opacity: 1; }
+/* Days of the next and previous month are dimmed to a third; in higher contrast they stay readable. */
+:root[data-contrast='high'] .calendar-day.outside { opacity: 0.8; }
+/* Unavailable controls are dimmed, which is allowed, but with higher contrast on their text stays readable. */
+:root[data-contrast='high'] :is(.field.is-disabled, .alerts-sound.is-disabled, .text-field:disabled, .btn[disabled], .view-choice:has(input:disabled), .mail-menu button:disabled) { opacity: 0.8; }
+/* Error and warning text was a fixed pink, which is too pale on the light theme. */
+:root[data-contrast='high'] :is(.form-error, .field-error, .partstat.declined, .btn.danger, .modal-error, .recipient-error, .toast.error .icon, .banner.warn .icon) { color: var(--danger); }
+
+/* Composer: typing surfaces (recipients, subject, message) show the caret, not a ring, each time they are clicked.
+   Keyboard users still get a ring on buttons and links, and higher contrast mode keeps the ring everywhere. */
+:root:not([data-contrast='high']) .compose-card :is(input, textarea, select, .editor, .plain-editor, [contenteditable]):focus-visible { outline: 0; }
+
+/* Search: the pill itself shows focus (.search-box:focus-within), so the field inside it gets no second ring. */
+:root:not([data-contrast='high']) .search-box input:focus-visible { outline: 0; }
+
+/* Sign-in footer sits right under the form instead of pinned to the bottom edge of the window. */
+.login-form-side .site-footer { position: static; margin-top: 40px; padding: 0; }

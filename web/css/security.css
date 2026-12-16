@@ -1,0 +1,104 @@
+/* Security centre, Offline card, and the banners for no connection and an app update. Colors come from the theme tokens. */
+
+/* ---------- Banners under the top bar ---------- */
+.offline-banner,
+.update-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.offline-banner {
+  margin: 16px 32px 0;
+  padding: 10px 14px;
+  border: 1px solid var(--warn-border);
+  border-radius: 10px;
+  background: var(--warn-bg);
+}
+.offline-banner[hidden] { display: none; }
+
+.update-bar {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  max-width: min(440px, calc(100vw / var(--ui-zoom, 1) - 40px));
+  padding: 12px 14px;
+  border: 1px solid var(--accent-border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  box-shadow: var(--elevated-shadow);
+}
+.update-bar span { flex: 1; }
+.update-bar .btn { flex: 0 0 auto; }
+
+/* Read-only while offline: compose entry points look unavailable (the route itself is refused in core/pwa.js). */
+:root[data-offline] .sidebar-compose,
+:root[data-offline] .dock-compose { opacity: 0.5; }
+
+/* ---------- Security centre ---------- */
+.sec-alert { margin-bottom: 18px; }
+.sec-list,
+.sec-checklist { display: grid; margin: 0 0 12px; padding: 0; list-style: none; border-top: 1px solid var(--border-soft); }
+.sec-item { display: flex; align-items: center; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--border-soft); }
+.sec-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+.sec-item.is-warn .sec-icon { border-color: var(--warn-border); background: var(--warn-bg); color: var(--orange); }
+.sec-item.is-ok .sec-icon { color: var(--green); }
+.sec-main { flex: 1; min-width: 0; }
+.sec-name { display: block; font-size: 13px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+.sec-meta { display: block; margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.sec-actions { display: flex; flex: 0 0 auto; gap: 6px; }
+
+.sec-chip {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text-2);
+  vertical-align: 1px;
+  white-space: nowrap;
+}
+.sec-chip.is-current,
+.sec-chip.is-yes { border-color: var(--accent-border); background: var(--accent-soft); color: var(--accent); }
+.sec-chip.is-no { border-color: var(--warn-border); background: var(--warn-bg); color: var(--orange); }
+.sec-chip.is-off,
+.sec-chip.is-unknown { color: var(--muted); }
+
+.sec-check { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border-soft); }
+.sec-check .sec-chip { flex: 0 0 96px; margin-top: 1px; text-align: center; }
+.sec-check b { font-size: 13px; color: var(--text); }
+.sec-check p { margin: 2px 0 0; font-size: 12px; line-height: 1.5; color: var(--muted); }
+
+.sec-note-box { display: grid; gap: 8px; margin-top: 14px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); font-size: 12px; line-height: 1.55; color: var(--text-2); }
+.sec-note-box p { margin: 0; color: inherit; }
+.sec-note-box b { color: var(--text); }
+
+@media (max-width: 590px) {
+  .sec-item { flex-wrap: wrap; }
+  .sec-item .sec-main { flex-basis: calc(100% - 52px); }
+  .sec-actions { width: 100%; justify-content: flex-start; padding-left: 50px; }
+  .sec-check { flex-direction: column; gap: 6px; }
+  .sec-check .sec-chip { flex-basis: auto; }
+  .offline-banner { align-items: flex-start; flex-wrap: wrap; }
+  .update-bar { right: 12px; bottom: 76px; max-width: calc(100vw / var(--ui-zoom, 1) - 24px); flex-wrap: wrap; }
+}
+
+@media (max-width: 360px) {
+  .offline-banner { margin-left: 16px; margin-right: 16px; }
+}

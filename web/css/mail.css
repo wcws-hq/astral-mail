@@ -1,0 +1,330 @@
+/* Mail area styles (folder tree, message list, message view, composer). Built on the design tokens in app.css. */
+
+/* ---- Sidebar folder tree ---- */
+.nav-account{display:grid;gap:2px}
+.nav-account+.nav-account{margin-top:10px}
+.nav-account-head{display:flex;align-items:center;gap:8px;width:calc(100% - 12px);margin:0 6px 4px;padding:8px 12px;border:0;border-radius:10px;background:transparent;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.04em;text-align:left;overflow:hidden}
+.nav-account-head span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nav-account-head:hover{background:var(--surface-2);color:var(--text)}
+.nav-group-body{display:grid;gap:2px}
+.nav-folder{position:relative;display:flex;align-items:center;padding-left:calc(var(--depth,0) * 10px)}
+.nav-folder .nav-link{flex:1;min-width:0;margin:0 6px 0 0;padding-right:40px}
+.nav-folder .nav-link.active:before{left:-6px}
+.nav-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.nav-static{cursor:default;opacity:.8}
+.tree-toggle,.tree-toggle-space{width:22px;height:30px;flex-shrink:0;display:grid;place-items:center}
+.tree-toggle{border:0;background:transparent;color:var(--muted-2);border-radius:8px;padding:0}
+.tree-toggle:hover{color:var(--text);background:var(--surface-2)}
+.nav-folder:not(:has(.tree-toggle)) .tree-toggle-space{width:6px}
+.folder-more{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:28px;height:28px;display:grid;place-items:center;border:0;border-radius:8px;background:var(--surface-2);color:var(--muted);opacity:0;padding:0}
+.nav-folder:hover .folder-more,.folder-more:focus-visible,.nav-folder.is-active .folder-more{opacity:1}
+.folder-more:hover{color:var(--text);background:var(--surface-3)}
+.folder-more.visible{position:static;transform:none;opacity:1;background:transparent;width:26px;height:26px}
+.nav-sub-label{display:flex;align-items:center;justify-content:space-between;padding:12px 12px 4px 17px;margin-top:4px;font-size:10px;font-weight:800;letter-spacing:.16em;color:var(--muted-2)}
+.nav-sub-actions{display:flex;gap:2px}
+.nav-note{padding:10px 17px;font-size:12px;color:var(--muted)}
+.nav-note.error{color:#f08da9}
+.storage-label{display:block;margin-top:8px;color:var(--muted-2)}
+.storage-track span{width:0}
+.link-button{border:0;background:transparent;color:var(--accent);font-size:11px;font-weight:700;padding:0;text-decoration:underline;text-underline-offset:2px}
+@media(hover:none){.folder-more{opacity:.7}}
+
+/* ---- Popup menu ---- */
+.mail-menu{min-width:230px;max-height:min(calc(70vh / var(--ui-zoom, 1)),520px);overflow:auto}
+.mail-menu button{align-items:center}
+.mail-menu .menu-label{flex:1}
+.mail-menu .menu-check{margin-left:auto;color:var(--accent)}
+.mail-menu button:disabled{opacity:.45;cursor:not-allowed}
+.mail-menu .danger-item{color:#f08da9}
+.menu-divider{height:1px;margin:4px 6px;background:var(--border-soft)}
+
+/* ---- Message list ---- */
+.mail-view .mail-workspace{height:calc(100vh / var(--ui-zoom, 1) - 300px);min-height:520px}
+
+/* ---- Resizable panes: a 16px divider column between the list and the preview (hidden in the one-column layout) ---- */
+.pane-divider{display:none}
+@media(min-width:1261px){
+  .mail-view .mail-workspace{grid-template-columns:var(--list-width,54%) 16px minmax(0,1fr);gap:0}
+  .pane-divider{position:relative;display:block;cursor:col-resize;touch-action:none;outline:0;-webkit-tap-highlight-color:transparent}
+  .pane-divider::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;transform:translateX(-50%);background:var(--border-soft);transition:background-color 150ms var(--ease)}
+  .pane-grip{position:absolute;top:50%;left:50%;width:4px;height:32px;border-radius:2px;transform:translate(-50%,-50%);background:var(--muted-2);opacity:0;transition:opacity 150ms var(--ease),background-color 150ms var(--ease)}
+  .pane-divider:hover::before{background:var(--border)}
+  .pane-divider:hover .pane-grip,.pane-divider:focus-visible .pane-grip{opacity:1}
+  .pane-divider:focus-visible::before,.mail-workspace.is-resizing .pane-divider::before{background:var(--accent)}
+  .pane-divider:focus-visible .pane-grip,.mail-workspace.is-resizing .pane-grip{opacity:1;background:var(--accent)}
+}
+body.is-resizing-panes{user-select:none;-webkit-user-select:none}
+body.is-resizing-panes,body.is-resizing-panes *{cursor:col-resize!important}
+body.is-resizing-rows,body.is-resizing-rows *{cursor:row-resize!important}
+.mail-workspace.is-resizing iframe{pointer-events:none}
+.mail-view .page-heading{margin-bottom:20px}
+.heading-badge[hidden]{display:none}
+.mail-list-toolbar{min-height:69px}
+.bulk-title{display:flex;align-items:center;gap:8px}
+.bulk-actions{flex-wrap:wrap;justify-content:flex-end}
+.mail-view .toolbar-actions .icon-button,.msg-toolbar .icon-button{position:relative}
+.filter-row{flex-wrap:nowrap}
+.scope-select{position:relative;margin-left:auto;flex-shrink:0}
+.scope-select select{appearance:none;background:var(--surface-2);border:1px solid var(--border);border-radius:9px;color:var(--text-2);font-size:11px;font-weight:700;padding:5px 24px 5px 10px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 12px) 50%,calc(100% - 8px) 50%;background-size:4px 4px;background-repeat:no-repeat}
+.mail-row{padding-left:calc(14px + var(--indent,0) * 16px);align-items:flex-start;cursor:pointer}
+.mail-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.mail-row.checked{background:var(--accent-soft)}
+.mail-row .avatar-select{border:0;background:transparent;padding:0;border-radius:11px;flex-shrink:0;cursor:pointer}
+.mail-row .avatar.check{background:var(--accent)}
+.mail-row .mail-star{margin-top:0}
+.mail-row-bottom{flex-wrap:wrap;row-gap:4px}
+.mail-tag{background:color-mix(in srgb,var(--tag,#a374ff) 16%,transparent);color:color-mix(in srgb,var(--tag,#a374ff) 55%,var(--text))}
+.mail-tag.green{background:rgba(85,204,159,.11);color:var(--green)}
+.mail-tag.orange{background:rgba(236,171,97,.10);color:var(--orange)}
+.mail-size{margin-left:auto;font-size:10px;color:var(--muted-2)}
+.thread-toggle{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:6px;font-size:9px;font-weight:800;padding:1px 6px}
+.mail-row.skeleton{pointer-events:none}
+.skeleton-block{background:var(--surface-3)!important;color:transparent}
+.skeleton-line{height:10px;border-radius:6px;background:var(--surface-3);margin:6px 0;animation:pulse 1.4s ease-in-out infinite}
+.skeleton-line.w40{width:40%}.skeleton-line.w80{width:80%}
+@keyframes pulse{50%{opacity:.5}}
+.list-sentinel{padding:14px;text-align:center;font-size:11px;color:var(--muted)}
+.mail-list>.state-block,.mail-list>.empty-state{margin:auto}
+.preview-scroll.msg{padding:22px 24px}
+
+/* ---- Message view ---- */
+.msg-head-main{min-width:0}
+.msg-toolbar{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;align-self:flex-start}
+.msg-toolbar .icon-button.is-starred{color:var(--orange)}
+.msg-toolbar .icon-button.is-starred svg{fill:currentColor}
+.msg-toolbar [hidden]{display:none}
+.message-tags,.preview-scroll .message-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.msg-meta{display:flex;align-items:center;gap:13px;padding:14px 0 12px;border-bottom:1px solid var(--border-soft)}
+.msg-meta-text{flex:1;min-width:0}
+.msg-from{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-from small,.addr small{color:var(--muted);font-weight:500}
+.msg-to{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msg-date{display:grid;justify-items:end;gap:2px;font-size:11px;color:var(--muted);flex-shrink:0;text-align:right}
+.msg-details{display:grid;gap:6px;padding:12px 0;border-bottom:1px solid var(--border-soft);font-size:12px}
+.msg-line{display:flex;gap:12px}
+.msg-line-label{width:64px;flex-shrink:0;color:var(--muted);font-weight:700}
+.msg-line-value{min-width:0;overflow-wrap:anywhere;color:var(--text-2)}
+.msg-body{padding-top:16px}
+.message-content.msg-body{padding:18px 0 22px;line-height:1.6;font-size:14px;max-width:none}
+/* Its height is set from the message (frame-fit.js), so the page scrolls and not a box inside it. */
+.mail-frame{display:block;width:100%;height:120px;border:0;background:transparent;color-scheme:normal}
+.msg-empty{color:var(--muted);font-size:12px}
+.banner{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:12px 0 0;padding:11px 14px;border:1px solid var(--accent-border);background:var(--accent-soft);border-radius:12px;font-size:12px;color:var(--text-2)}
+.banner.warn{border-color:rgba(240,141,169,.35);background:rgba(240,141,169,.08)}
+.banner .icon{color:var(--accent)}
+.banner.warn .icon{color:#f08da9}
+.banner-actions{margin-left:auto;display:flex;gap:8px}
+.msg-attachments{margin:16px 0}
+.attachments-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.attachments-head .attachments-title{margin:0}
+.source-view{margin:0;max-height:calc(60vh / var(--ui-zoom, 1));overflow:auto;padding:14px;border-radius:12px;background:var(--surface-2);font:11px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all;color:var(--text-2)}
+.imip-card{padding:16px 18px;margin:14px 0}
+.imip-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.imip-head .metric-icon{width:34px;height:34px;border-radius:11px}
+.imip-note{margin:0 0 10px;color:var(--text-2);font-size:12px}
+.imip-fields{display:grid;grid-template-columns:90px 1fr;gap:6px 12px;margin:0 0 12px;font-size:12px}
+.imip-fields dt{color:var(--muted);font-weight:700}
+.imip-fields dd{margin:0;color:var(--text-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.imip-people{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.imip-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.imip-delegate{display:flex;gap:8px;flex:1;min-width:240px}
+.imip-delegate .text-field{padding:7px 10px}
+.message-actions{margin-top:6px}
+
+/* ---- Composer ---- */
+.compose-field{flex-wrap:wrap}
+.compose-field label{flex-shrink:0}
+.compose-field select.from-select{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font-size:13px;outline:0;appearance:none;padding:8px 0;cursor:pointer}
+.compose-field select.from-select option{background:var(--surface);color:var(--text)}
+.compose-field input[readonly]{color:var(--text-2)}
+.recipient-row{align-items:flex-start;padding:10px 0;position:relative}
+.recipient-host{flex:1;min-width:0;display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;position:relative}
+.recipient-label{width:55px;font-size:12px;color:var(--muted);font-weight:700;padding-top:6px}
+.recipient-box{flex:1;min-width:140px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;cursor:text}
+.recipient-chips{display:contents;list-style:none;margin:0;padding:0}
+.recipient-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 6px 4px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface-2);color:var(--text-2);font-size:12px;font-weight:600}
+.recipient-chip span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:240px}
+.recipient-chip button{display:grid;place-items:center;border:0;background:transparent;color:var(--muted);padding:2px;border-radius:50%}
+.recipient-chip button:hover{color:var(--text);background:var(--surface-3)}
+.compose-field .recipient-input{flex:1;min-width:120px;width:auto;padding:6px 0}
+.recipient-options{position:absolute;z-index:40;left:55px;right:0;top:100%;margin:0;padding:6px;list-style:none;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--elevated-shadow);max-height:260px;overflow:auto}
+.recipient-option{display:flex;flex-direction:column;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:12px;color:var(--text-2)}
+.recipient-option small{color:var(--muted)}
+.recipient-option.active,.recipient-option:hover{background:var(--surface-hover);color:var(--text)}
+.recipient-error{flex-basis:100%;margin:4px 0 0 65px;font-size:11px;color:#f08da9}
+.compose-field-actions{display:flex;gap:2px;margin-left:auto;padding-top:2px}
+.compose-field-action[aria-expanded="true"]{color:var(--muted)}
+.save-state{font-size:11px;color:var(--muted);margin-right:6px}
+.plain-editor{display:block;width:100%;border:0;background:transparent;resize:vertical;min-height:320px}
+.editor:focus-visible,.plain-editor:focus-visible{outline:0}
+.editor img{max-width:100%;height:auto}
+.editor blockquote{margin:8px 0;padding-left:12px;border-left:3px solid var(--border);color:var(--muted)}
+.attach-hint{margin:0 0 0 4px}
+.attachment-pill{position:relative;overflow:hidden}
+.attachment-pill .pill-name{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attachment-pill small{color:var(--muted)}
+.attachment-pill .pill-progress{position:absolute;left:0;bottom:0;height:2px;width:var(--p,0);background:var(--accent)}
+.attachment-pill.failed{border-color:rgba(240,141,169,.4)}
+.compose-foot .attach-hint{display:inline}
+.compose-side .insight-card{padding:20px;display:grid;gap:12px}
+.compose-side .insight-card h3{margin:0}
+.compose-side .insight-card .field-label{margin:8px 0 -7px}
+.privacy-note{display:flex;gap:8px;align-items:center;padding:0 6px;font-size:11px;color:var(--muted)}
+
+/* ---- Folder dialogs ---- */
+.manage-list{list-style:none;margin:0;padding:0;max-height:calc(50vh / var(--ui-zoom, 1));overflow:auto}
+.manage-list li{padding-left:calc(var(--depth,0) * 16px)}
+.share-layout{display:grid;grid-template-columns:minmax(200px,1fr) minmax(240px,1.3fr);gap:20px}
+.share-users,.share-rights{min-width:0}
+.share-list,.share-results{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}
+.share-user{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid transparent;border-radius:11px;background:transparent;color:var(--text-2);text-align:left;font-size:12px}
+.share-user small{display:block;color:var(--muted)}
+.share-user:hover{background:var(--surface-2)}
+.share-user.active{border-color:var(--accent-border);background:var(--accent-soft);color:var(--accent)}
+.share-user .avatar{width:30px;height:30px;border-radius:10px;font-size:11px}
+.share-heading{margin-top:14px;margin-bottom:0}
+.share-rights-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.share-rights-grid{display:grid;gap:10px}
+.share-subscribe{margin-top:14px}
+@media(max-width:850px){.share-layout{grid-template-columns:1fr}}
+
+/* ---- Responsive ---- */
+@media(max-width:1260px){
+  .mail-view .mail-workspace{height:auto;min-height:0}
+  .mail-view .mail-list{max-height:none;min-height:420px}
+}
+@media(max-width:850px){
+  .msg-meta{flex-wrap:wrap}
+  .msg-date{width:100%;justify-items:start;text-align:left;flex-direction:row;display:flex;justify-content:space-between}
+  .message-page-card{padding:20px 18px}
+  .message-head{flex-direction:column}
+  .msg-toolbar{justify-content:flex-start}
+  .message-page-title{font-size:22px}
+  .recipient-label{width:44px}
+  .recipient-options{left:0}
+  .recipient-error{margin-left:0}
+  .compose-card .compose-form{padding:0 16px}
+}
+@media(max-width:590px){
+  .scope-select{margin-left:6px}
+  .mail-row{gap:9px}
+  .imip-fields{grid-template-columns:1fr}
+  .compose-foot-right{width:100%}
+  .compose-foot-right .btn{flex:1}
+  .attach-hint{display:none!important}
+  .mail-view .mail-list{min-height:360px}
+}
+
+/* ---- New-mail toast and the Alerts settings card ---- */
+.toast.mail-toast .icon{color:var(--accent)}
+.alerts-form{display:grid}
+.alerts-sound{margin:4px 0 0;padding:12px 0}
+.alerts-sound.is-disabled{opacity:.5}
+.alerts-volume{display:flex;align-items:center;gap:12px;min-height:36px}
+.alerts-volume .range-field{flex:1;min-width:0}
+.alerts-volume output{min-width:40px;text-align:right;font-size:12px;color:var(--text-2);font-variant-numeric:tabular-nums}
+.alerts-form .list-actions{padding:0 0 12px;border-bottom:1px solid var(--border-soft)}
+
+/* ---- Display options: accent color ----
+   A preset sets the accent variables for the whole page through data-accent on <html> (set by core/layout-store.js),
+   and for the swatches in Settings through data-accent on the swatch. Dark values first, light values after.
+   The variables are !important because theme.css declares the same variables outside any layer, and an unlayered
+   normal declaration would otherwise beat these. Text on an accent fill uses --on-accent; every pair is at least
+   4.5:1 (checked by test/web/display.test.js against this file). Blue repeats theme.css so its swatch can show it. */
+:root{--on-accent:#0f0f10}
+:root[data-theme='light']{--on-accent:#ffffff}
+[data-accent='blue']{--accent:#7ba3f5!important;--accent-hover:#93b4f7!important;--accent-deep:#5b86dc!important;--accent-soft:rgba(123, 163, 245, .12)!important;--accent-border:rgba(123, 163, 245, .3)!important;--on-accent:#0f0f10!important}
+:root[data-theme='light'][data-accent='blue'],
+:root[data-theme='light'] [data-accent='blue']{--accent:#2f5fd0!important;--accent-hover:#264fb3!important;--accent-deep:#264fb3!important;--accent-soft:rgba(47, 95, 208, .08)!important;--accent-border:rgba(47, 95, 208, .25)!important;--on-accent:#ffffff!important}
+[data-accent='teal']{--accent:#45c2b4!important;--accent-hover:#63d0c4!important;--accent-deep:#2fa89a!important;--accent-soft:rgba(69, 194, 180, .12)!important;--accent-border:rgba(69, 194, 180, .3)!important;--on-accent:#0f0f10!important}
+:root[data-theme='light'][data-accent='teal'],
+:root[data-theme='light'] [data-accent='teal']{--accent:#0f766e!important;--accent-hover:#0c5f59!important;--accent-deep:#0c5f59!important;--accent-soft:rgba(15, 118, 110, .08)!important;--accent-border:rgba(15, 118, 110, .25)!important;--on-accent:#ffffff!important}
+[data-accent='green']{--accent:#4cc38a!important;--accent-hover:#6bd3a1!important;--accent-deep:#35a874!important;--accent-soft:rgba(76, 195, 138, .12)!important;--accent-border:rgba(76, 195, 138, .3)!important;--on-accent:#0f0f10!important}
+:root[data-theme='light'][data-accent='green'],
+:root[data-theme='light'] [data-accent='green']{--accent:#15803d!important;--accent-hover:#116a32!important;--accent-deep:#116a32!important;--accent-soft:rgba(21, 128, 61, .08)!important;--accent-border:rgba(21, 128, 61, .25)!important;--on-accent:#ffffff!important}
+[data-accent='amber']{--accent:#e0a24a!important;--accent-hover:#ebb565!important;--accent-deep:#c88a31!important;--accent-soft:rgba(224, 162, 74, .12)!important;--accent-border:rgba(224, 162, 74, .3)!important;--on-accent:#0f0f10!important}
+:root[data-theme='light'][data-accent='amber'],
+:root[data-theme='light'] [data-accent='amber']{--accent:#9a5a00!important;--accent-hover:#7d4800!important;--accent-deep:#7d4800!important;--accent-soft:rgba(154, 90, 0, .08)!important;--accent-border:rgba(154, 90, 0, .25)!important;--on-accent:#ffffff!important}
+[data-accent='rose']{--accent:#e8809e!important;--accent-hover:#ef9bb3!important;--accent-deep:#d4647f!important;--accent-soft:rgba(232, 128, 158, .12)!important;--accent-border:rgba(232, 128, 158, .3)!important;--on-accent:#0f0f10!important}
+:root[data-theme='light'][data-accent='rose'],
+:root[data-theme='light'] [data-accent='rose']{--accent:#be2a5c!important;--accent-hover:#a02049!important;--accent-deep:#a02049!important;--accent-soft:rgba(190, 42, 92, .08)!important;--accent-border:rgba(190, 42, 92, .25)!important;--on-accent:#ffffff!important}
+[data-accent='graphite']{--accent:#c3c3c8!important;--accent-hover:#d6d6da!important;--accent-deep:#a8a8ae!important;--accent-soft:rgba(195, 195, 200, .12)!important;--accent-border:rgba(195, 195, 200, .3)!important;--on-accent:#0f0f10!important}
+:root[data-theme='light'][data-accent='graphite'],
+:root[data-theme='light'] [data-accent='graphite']{--accent:#3f3f46!important;--accent-hover:#27272a!important;--accent-deep:#27272a!important;--accent-soft:rgba(63, 63, 70, .08)!important;--accent-border:rgba(63, 63, 70, .25)!important;--on-accent:#ffffff!important}
+
+/* ---- Display options: density, avatars and checkboxes ----
+   The workspace carries data-style (modern or classic), data-density, data-avatars (on or off) and data-checks (hover or
+   always). The classic row padding is !important because theme.css sets .mail-row padding outside any layer, which would
+   otherwise win; the Modern rows are drawn by modern-mail.css, which is not in a layer. */
+.mail-workspace{--row-py:16px;--row-px:16px}
+.mail-workspace[data-style='classic'] .mail-row{padding:var(--row-py) var(--row-px)!important;padding-left:calc(var(--row-px) + var(--indent,0) * 16px)!important}
+.mail-workspace[data-density='cozy']{--row-py:10px;--row-px:14px}
+.mail-workspace[data-density='cozy'] .mail-row .avatar{width:30px;height:30px}
+.mail-workspace[data-density='cozy'] .mail-row-top,.mail-workspace[data-density='cozy'] .mail-subject{margin-bottom:0}
+.mail-workspace[data-density='cozy'] .mail-row-bottom{margin-top:4px}
+.mail-workspace[data-density='cozy'] .mail-row.selected::before{top:8px;bottom:8px}
+
+/* One line per message: [checkbox] [star] sender, subject, labels and icons, time */
+.mail-workspace[data-density='compact']{--row-py:6px;--row-px:12px}
+.mail-workspace[data-density='compact'] .mail-row{align-items:center;gap:8px;min-height:36px}
+.mail-workspace[data-density='compact'] .mail-row.selected::before{top:6px;bottom:6px}
+.mail-workspace[data-density='compact'] .mail-row-body{order:2}
+.mail-workspace[data-density='compact'] .mail-tag{line-height:1.3;white-space:nowrap}
+.mail-workspace[data-density='compact'] .mail-star{order:1;margin:0}
+@media(min-width:591px){
+  .mail-workspace[data-density='compact'] .mail-row-body{display:flex;align-items:center;gap:12px}
+  .mail-workspace[data-density='compact'] .mail-row-top{display:contents}
+  .mail-workspace[data-density='compact'] .mail-from{order:1;flex:0 0 clamp(96px,22%,200px);min-width:0}
+  .mail-workspace[data-density='compact'] .mail-subject{order:2;flex:1 1 0;min-width:0;margin:0}
+  .mail-workspace[data-density='compact'] .mail-row-bottom{order:3;flex:0 1 auto;flex-wrap:nowrap;gap:6px;max-width:40%;margin:0;overflow:hidden}
+  .mail-workspace[data-density='compact'] .mail-time{order:4;flex:none}
+  .mail-workspace[data-density='compact'] .mail-row.skeleton .mail-row-body{gap:16px}
+  .mail-workspace[data-density='compact'] .mail-row.skeleton .skeleton-line{margin:0}
+}
+/* On a phone the dates are too wide for one line, so compact rows keep two lines with tight spacing. */
+@media(max-width:590px){
+  .mail-workspace[data-density='compact']{--row-py:8px}
+  .mail-workspace[data-density='compact'] .mail-row-top,.mail-workspace[data-density='compact'] .mail-subject{margin-bottom:0}
+  .mail-workspace[data-density='compact'] .mail-row-bottom{margin-top:2px}
+}
+
+/* The select control: a checkbox, which in the hover setting replaces the avatar under the pointer. */
+.mail-row .avatar-select{position:relative;display:flex;align-items:center;gap:10px}
+.row-check{display:grid;place-items:center;width:18px;height:18px;flex-shrink:0;border:1.5px solid var(--muted-2);border-radius:5px;background:var(--surface);transition:background-color 150ms var(--ease),border-color 150ms var(--ease),opacity 150ms var(--ease)}
+.row-check::after{content:"";width:9px;height:5px;margin-top:-2px;border:2px solid var(--on-accent);border-top:0;border-right:0;transform:rotate(-45deg);opacity:0;transition:opacity 150ms var(--ease)}
+.avatar-select:hover .row-check{border-color:var(--text-2)}
+.mail-row.checked .row-check{background:var(--accent);border-color:var(--accent)}
+.mail-row.checked .row-check::after{opacity:1}
+.mail-workspace[data-avatars='off'] .mail-row .avatar{display:none}
+.mail-workspace[data-avatars='off'] .mail-row .avatar-select{padding:4px;margin:-4px}
+.mail-workspace[data-avatars='on'][data-checks='hover'] .row-check{position:absolute;left:50%;top:50%;margin:-9px 0 0 -9px;opacity:0}
+.mail-workspace[data-avatars='on'][data-checks='hover'] .mail-row .avatar{transition:opacity 150ms var(--ease)}
+.mail-workspace[data-avatars='off'][data-checks='hover'] .row-check{opacity:0}
+.mail-workspace[data-checks='hover'] :is(.mail-row:is(:hover,:focus-visible,.checked),.has-selection .mail-row) .row-check{opacity:1}
+.mail-workspace[data-avatars='on'][data-checks='hover'] :is(.mail-row:is(:hover,:focus-visible,.checked),.has-selection .mail-row) .avatar{opacity:0}
+@media(hover:none){.mail-workspace[data-avatars='off'][data-checks='hover'] .row-check{opacity:1}}
+
+/* ---- Display options: reading pane (only where the preview card exists) ---- */
+@media(min-width:1261px){
+  .mail-view .mail-workspace[data-pane='below']{grid-template-columns:minmax(0,1fr);grid-template-rows:var(--list-height,50%) 16px minmax(0,1fr);height:max(680px,calc(100vh / var(--ui-zoom, 1) - 300px))}
+  .mail-workspace[data-pane='below'] .pane-divider{cursor:row-resize}
+  .mail-workspace[data-pane='below'] .pane-divider::before{top:50%;bottom:auto;left:0;right:0;width:auto;height:1px;transform:translateY(-50%)}
+  .mail-workspace[data-pane='below'] .pane-grip{width:32px;height:4px}
+  .mail-view .mail-workspace[data-pane='off']{grid-template-columns:minmax(0,1fr)}
+  .mail-workspace[data-pane='off'] .pane-divider,.mail-workspace[data-pane='off'] .mail-preview-card{display:none}
+}
+
+/* ---- Display options: the View popover ---- */
+.view-popover{width:272px;max-height:calc(100vh / var(--ui-zoom, 1) - 16px);overflow:auto;gap:0;padding:8px}
+.view-group{display:grid;min-width:0;margin:0;padding:4px 0 8px;border:0}
+.view-group+.view-group{padding-top:8px;border-top:1px solid var(--border-soft)}
+.view-group legend{padding:0 8px 4px;font-size:12px;color:var(--muted)}
+.view-choice{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;font-size:13px;color:var(--text-2);cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)}
+.view-choice:hover{background:var(--surface-hover);color:var(--text)}
+.view-choice input{flex-shrink:0;width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.view-choice small{margin-left:auto;font-size:11px;color:var(--muted)}
+.view-choice:has(input:disabled){opacity:.6;cursor:default}
+.view-choice:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+.view-popover .view-more{justify-content:space-between;margin-top:4px;padding:10px 8px 6px;border-top:1px solid var(--border-soft);border-radius:0;font-size:13px;color:var(--text-2)}
+.view-popover .view-more:hover{background:transparent;color:var(--text)}
+@media(max-width:1260px){.view-pane-group{display:none}.view-pane-group+.view-group{padding-top:4px;border-top:0}}

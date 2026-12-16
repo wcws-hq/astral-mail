@@ -1,0 +1,92 @@
+/* ---- Contact card: a drawer on wide screens, a bottom sheet on narrow ones ---- */
+
+/* Above the open contact, which covers the whole screen on a phone (.contact-side-card.is-open, 95): History opens the
+   card from there. Below the dialogs (100), so "Add to contacts" opens over the card. */
+.cc-root{position:fixed;inset:0;z-index:96}
+.cc-scrim{position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.cc-panel{position:absolute;top:0;right:0;bottom:0;display:flex;flex-direction:column;width:min(440px,100%);background:var(--surface);border-left:1px solid var(--border);box-shadow:var(--elevated-shadow);outline:0;animation:cc-in 180ms var(--ease)}
+.cc-grab{display:none}
+.cc-close{position:absolute;top:12px;right:12px;z-index:1;background:var(--surface);border-color:var(--border)}
+.cc-scroll{flex:1;min-height:0;overflow-y:auto;padding:22px 20px 28px;scrollbar-color:var(--surface-3) transparent;scrollbar-width:thin}
+@keyframes cc-in{from{opacity:0;transform:translateX(18px)}}
+@keyframes cc-up{from{opacity:0;transform:translateY(24px)}}
+
+/* Header */
+.cc-person{display:flex;align-items:flex-start;gap:14px;padding-right:36px}
+.cc-person .avatar{width:56px;height:56px;font-size:18px}
+.cc-title{min-width:0}
+.cc-title h2{margin:0;font-size:18px;font-weight:600;line-height:1.3;overflow-wrap:anywhere}
+.cc-work{margin:2px 0 0;font-size:13px;color:var(--text-2);overflow-wrap:anywhere}
+.cc-address{margin:2px 0 0;font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.cc-address a{color:inherit;text-decoration:none}
+.cc-address a:hover{color:var(--accent);text-decoration:underline}
+.cc-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.cc-actions .btn{min-height:34px;font-size:12px;font-weight:600}
+.cc-actions .btn:not(.primary){background:transparent}
+.cc-actions .btn:not(.primary):hover{background:var(--surface-2)}
+.cc-note{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.cc-note .link-button{font-size:12px}
+.cc-head .cc-note:first-of-type{margin-top:12px}
+
+/* Sections */
+.cc-section{margin-top:22px;padding-top:18px;border-top:1px solid var(--border-soft)}
+.cc-section h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;font-weight:600;color:var(--text)}
+.cc-section h3 [data-icon]{display:inline-grid;color:var(--muted)}
+.cc-empty{margin:0;font-size:13px;color:var(--text-2)}
+.cc-privacy{display:flex;align-items:flex-start;gap:8px;margin:22px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.cc-privacy [data-icon]{display:inline-grid;flex-shrink:0;margin-top:1px}
+
+/* Loading and failure of one section */
+.cc-state{display:flex;align-items:center;gap:10px;padding:6px 0;font-size:12px;color:var(--muted)}
+.cc-state .spinner{width:16px;height:16px;flex-shrink:0}
+.cc-state.error{flex-wrap:wrap;color:var(--text-2)}
+.cc-state.error [data-icon]{display:inline-grid;color:var(--orange)}
+.cc-state.error .btn{min-height:30px;margin-left:auto}
+
+/* Counts */
+.cc-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.cc-stats>div{padding:10px 12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-2)}
+.cc-stats dt{font-size:12px;color:var(--muted)}
+.cc-stats dd{margin:2px 0 0;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--text)}
+
+/* Groups and rows */
+.cc-group{margin-top:16px}
+.cc-group-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}
+.cc-group-head b{font-size:13px;font-weight:600;color:var(--text)}
+.cc-group-span{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+.cc-group>.link-button{margin:6px 0 0 10px;font-size:12px}
+.cc-rows{margin:6px 0 0;padding:0;list-style:none}
+.cc-row{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:8px;color:inherit;text-decoration:none;transition:background 120ms var(--ease)}
+.cc-row:hover{background:var(--surface-2)}
+.cc-row:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.cc-row-main{display:grid;gap:2px;min-width:0;flex:1}
+.cc-row-title{overflow:hidden;font-size:13px;font-weight:500;color:var(--text);text-overflow:ellipsis;white-space:nowrap}
+.cc-row.is-unread .cc-row-title{font-weight:700}
+.cc-row-meta{font-size:12px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.cc-row-icon{display:inline-grid;flex-shrink:0;margin-top:2px;color:var(--muted)}
+
+/* File names under a file row */
+.cc-names{margin:0 0 6px 20px;padding:0 0 0 12px;border-left:2px solid var(--border);list-style:none}
+.cc-names li{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:3px 0;font-size:12px;color:var(--text-2)}
+.cc-names li span{min-width:0;overflow-wrap:anywhere}
+.cc-names small{flex-shrink:0;font-size:12px;color:var(--muted)}
+.cc-file+.cc-file{margin-top:0}
+.cc-section .btn.small{margin-top:10px}
+
+/* Notes */
+.cc-note-field{width:100%;min-height:96px;font-size:13px;line-height:1.5}
+
+/* Narrow screens: the card rises from the bottom as a sheet */
+@media(max-width:720px){
+  .cc-panel{top:auto;left:0;right:0;bottom:0;width:100%;max-height:calc(90vh / var(--ui-zoom, 1));border-left:0;border-top:1px solid var(--border);border-radius:16px 16px 0 0;animation-name:cc-up}
+  .cc-grab{display:block;flex-shrink:0;width:36px;height:4px;margin:8px auto 0;border-radius:2px;background:var(--surface-3)}
+  .cc-close{top:10px;right:10px}
+  .cc-scroll{padding:16px 16px calc(24px + env(safe-area-inset-bottom))}
+  .cc-person .avatar{width:48px;height:48px;font-size:16px}
+  .cc-actions .btn{flex:1 1 auto}
+}
+
+/* A name or address in the app that opens the card (data-contact-card, see core/contact-card.js) */
+.contact-chip{padding:0;border:0;background:none;font:inherit;color:inherit;text-align:inherit;text-decoration:underline dotted;text-decoration-color:var(--muted-2);text-underline-offset:3px;cursor:pointer}
+.contact-chip:hover{color:var(--accent);text-decoration-color:currentColor}
+.contact-chip:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}

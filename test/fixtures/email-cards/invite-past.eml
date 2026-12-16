@@ -1,0 +1,22 @@
+From: Sophie Moore <sophie@copperfield.example>
+To: Demo User <demo@example.test>
+Subject: Invitation: Kickoff workshop
+Date: Mon, 03 Mar 2025 08:00:00 +0000
+MIME-Version: 1.0
+Content-Type: text/calendar; charset=utf-8; method=REQUEST
+
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Copperfield//Calendar 4.1//EN
+METHOD:REQUEST
+BEGIN:VEVENT
+UID:kickoff-0309@copperfield.example
+SEQUENCE:0
+DTSTAMP:20250303T080000Z
+DTSTART:20250310T090000Z
+DTEND:20250310T100000Z
+SUMMARY:Kickoff workshop
+ORGANIZER;CN=Sophie Moore:mailto:sophie@copperfield.example
+ATTENDEE;CN=Demo User;PARTSTAT=NEEDS-ACTION;RSVP=TRUE:mailto:demo@example.test
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,40 @@
+From: Noah Williams <noah@atlascreative.example>
+To: Demo User <demo@example.test>
+Subject: Invitation: Weekly sync @ Mon 10:00 (Europe/London)
+Date: Fri, 13 Nov 2026 16:20:00 +0000
+Message-ID: <weekly-sync-0@atlascreative.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="ws-alt"
+
+--ws-alt
+Content-Type: text/plain; charset=utf-8
+
+Noah Williams has invited you to a weekly sync.
+
+--ws-alt
+Content-Type: text/calendar; charset=utf-8; method=REQUEST
+
+BEGIN:VCALENDAR
+PRODID:-//Google Inc//Google Calendar 70.9054//EN
+VERSION:2.0
+CALSCALE:GREGORIAN
+METHOD:REQUEST
+BEGIN:VEVENT
+DTSTART;TZID=Europe/London:{{day:+2}}T100000
+DTEND;TZID=Europe/London:{{day:+2}}T103000
+RRULE:FREQ=WEEKLY;BYDAY=MO,WE,FR
+DTSTAMP:{{day:+0}}T162000Z
+ORGANIZER;CN=Noah Williams:mailto:noah@atlascreative.example
+UID:weekly-sync-a81c@atlascreative.example
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=REQ-PARTICIPANT;PARTSTAT=NEEDS-ACTION;RSVP=TRUE;CN=Demo User:mailto:demo@example.test
+ATTENDEE;CUTYPE=INDIVIDUAL;ROLE=CHAIR;PARTSTAT=ACCEPTED;CN=Noah Williams:mailto:noah@atlascreative.example
+SEQUENCE:0
+STATUS:CONFIRMED
+SUMMARY:Weekly sync
+LOCATION:Google Meet
+X-GOOGLE-CONFERENCE:https://meet.google.com/qwe-rtyu-iop
+DESCRIPTION:Quick catch-up on the week. Bring blockers.
+END:VEVENT
+END:VCALENDAR
+
+--ws-alt--

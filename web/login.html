@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#141415">
+  <meta name="referrer" content="no-referrer">
+  <title>Sign in | Astral Mail</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/theme.css">
+  <script type="module" src="/js/login.js"></script>
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <section class="login-showcase">
+      <a class="brand" href="/" aria-label="Astral Mail home">
+        <span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="6" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 8 7.5 5.5L19.5 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span class="brand-type">Astral Mail</span>
+      </a>
+      <div class="showcase-center">
+        <h1>Your mail, calendar<br>and contacts</h1>
+        <p>Sign in with your mailbox address.</p>
+        <div class="login-preview" aria-hidden="true">
+          <div class="login-preview-nav"><div class="mock-brand-dot"></div><div class="mock-nav-line active"></div><div class="mock-nav-line"></div><div class="mock-nav-line"></div><div class="mock-nav-line"></div><div class="mock-nav-line"></div></div>
+          <div class="login-preview-main"><div class="mock-top"><span></span><i></i></div>
+            <div class="mock-mail"><span class="mock-mail-avatar"></span><span class="mock-lines"><i></i><i></i></span></div>
+            <div class="mock-mail"><span class="mock-mail-avatar"></span><span class="mock-lines"><i></i><i></i></span></div>
+            <div class="mock-mail"><span class="mock-mail-avatar"></span><span class="mock-lines"><i></i><i></i></span></div>
+            <div class="mock-mail"><span class="mock-mail-avatar"></span><span class="mock-lines"><i></i><i></i></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="login-form-side">
+      <button class="icon-button login-theme-toggle" type="button" data-theme-toggle aria-label="Toggle theme"><span data-icon="sun"></span></button>
+      <div class="login-form-wrap">
+        <div class="login-small-brand"><a class="brand" href="/"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="3.5" y="6" width="17" height="12" rx="2.5" stroke="currentColor" stroke-width="1.6"/><path d="m4.5 8 7.5 5.5L19.5 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-type">Astral Mail</span></a></div>
+        <h2>Sign in</h2>
+        <p class="intro">Use your mailbox email address and password.</p>
+        <!-- method="post": if the script has not loaded, Enter must not put the password into the address bar (a form without a method submits with GET). -->
+        <form id="loginForm" method="post" novalidate>
+          <label for="loginEmail" class="field-label">Email address</label>
+          <div class="login-input-wrap"><span data-icon="at-sign"></span><input class="text-field" id="loginEmail" name="username" type="text" inputmode="email" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required></div>
+          <div class="passkey-offer" id="passkeyOffer" inert>
+            <div class="passkey-offer-inner">
+              <button type="button" class="btn passkey-button" id="passkeyButton"><span data-icon="key"></span><span id="passkeyLabel">Sign in with passkey</span></button>
+              <p class="passkey-hint" id="passkeyHint">Or enter your password below.</p>
+            </div>
+          </div>
+          <label for="loginPassword" class="field-label">Password</label>
+          <div class="login-input-wrap"><span data-icon="lock"></span><input class="text-field" id="loginPassword" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required><button type="button" class="password-toggle" id="showPassword" aria-label="Show or hide password"><span data-icon="eye"></span></button></div>
+          <div id="totpField" hidden>
+            <label for="loginCode" class="field-label">Verification code</label>
+            <div class="login-input-wrap"><span data-icon="shield"></span><input class="text-field" id="loginCode" name="verificationCode" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code"></div>
+          </div>
+          <div class="form-error" id="loginError" role="alert" aria-live="polite"></div>
+          <button type="submit" class="btn primary login-submit" id="loginSubmit">Sign in <span data-icon="arrow-up-right"></span></button>
+        </form>
+      </div>
+      <footer class="site-footer">
+        <span>Copyright &copy; <span data-footer-year>2026</span> WCWS Internet</span>
+        <span class="site-footer-dot" aria-hidden="true">&middot;</span>
+        <a href="https://wcws.net" target="_blank" rel="noopener noreferrer">wcws.net</a>
+      </footer>
+    </section>
+  </div>
+</body>
+</html>

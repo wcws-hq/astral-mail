@@ -1,0 +1,53 @@
+/* Shared additions on top of the Astral design system (app.css). Area-specific styles live in mail.css, settings.css, calendar.css. */
+
+[hidden]{display:none!important}
+
+.spinner{display:inline-block;width:22px;height:22px;border:2px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.icon-button.is-spinning .icon{display:inline-flex;animation:spin .8s linear infinite}
+
+.state-block{display:grid;justify-items:center;gap:10px;padding:56px 20px;text-align:center;color:var(--muted)}
+.state-block b{color:var(--text)}
+.state-block p{margin:0;max-width:420px}
+.state-block.error .empty-icon{color:var(--orange)}
+
+/* The picture for a folder with nothing in it (js/core/empty-art.js). The folder follows the theme; the layers keep their colors. */
+.empty-art{display:block;width:150px;height:auto;margin:0 auto 4px}
+.ea-folder{fill:var(--surface-2);stroke:var(--border-soft);stroke-width:1}
+.ea-glow-a{stop-color:#cdf27a;stop-opacity:.75}
+.ea-glow-b{stop-color:#cdf27a;stop-opacity:0}
+.ea-layer-a{stop-color:#1f6fe0}
+.ea-layer-b{stop-color:#2bb3c9}
+.ea-layer-c{stop-color:#6fe3a0}
+.ea-sheet-a{stop-color:#fffdf8}
+.ea-sheet-b{stop-color:#f2ebe0}
+.ea-shadow{fill:#000;opacity:.12}
+.ea-dent{fill:#c9b9a4;opacity:.35}
+.ea-stack{animation:ea-float 4.5s ease-in-out infinite;transform-box:fill-box}
+@keyframes ea-float{50%{transform:translateY(-3px)}}
+
+.btn.danger{background:rgba(240,141,169,.12);border-color:rgba(240,141,169,.35);color:#f08da9}
+.btn.danger:hover{background:rgba(240,141,169,.2)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+
+.modal-panel.wide{width:min(760px,100%)}
+.modal-panel{max-height:calc(100vh / var(--ui-zoom, 1) - 32px);overflow:auto}
+.modal-body{display:grid;gap:15px}
+.modal-message{margin:0;color:var(--text-2)}
+.modal-error{margin-top:14px;padding:10px 12px;border-radius:10px;background:rgba(240,141,169,.1);border:1px solid rgba(240,141,169,.3);color:#f08da9;font-size:12px}
+
+.toast.error{border-color:rgba(240,141,169,.4)}
+.toast.error .icon{color:#f08da9}
+
+.menu-popover{position:fixed;z-index:150;min-width:220px;padding:6px;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--elevated-shadow);display:grid;gap:2px}
+.menu-popover a,.menu-popover button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:var(--text-2);font-size:13px;font-weight:600;text-align:left}
+.menu-popover a:hover,.menu-popover button:hover{background:var(--surface-hover);color:var(--text)}
+
+select.text-field{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:32px}
+textarea.text-field{resize:vertical;min-height:84px}
+.field-hint{display:block;margin-top:6px;color:var(--muted);font-size:11px}
+.field-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.inline-check{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--text-2)}
+
+.breadcrumb-link{color:inherit}
+.sidebar-link-sep{height:1px;margin:10px 14px;background:var(--border-soft)}

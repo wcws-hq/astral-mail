@@ -1,0 +1,18 @@
+# Start with: docker compose up -d --build
+# Settings come from the file named .env (copy .env.example and fill it in).
+services:
+  astral-mail:
+    build: .
+    pull_policy: build
+    image: astral-mail:local
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      # Only this computer can reach the app directly. Put a reverse proxy with HTTPS in front of it.
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # State of the optional features (passkeys, scheduled send, sign-in log, phone registry).
+      - astral-mail-data:/data
+
+volumes:
+  astral-mail-data:

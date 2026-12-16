@@ -1,0 +1,18 @@
+/*
+ * The status chips on the rows and in the reading pane of the Scheduled and Reminders screens: blue, amber, green, red,
+ * purple or gray, in the tint of the label chips of the mail list. Not in a layer, so they win over the theme's restyling
+ * of .mail-tag in the Classic layout and on the page of a single item.
+ */
+:root { --job-blue: #6b9bf2; --job-purple: #a374ff; --job-amber: var(--orange); --job-green: var(--green); --job-red: var(--danger); --job-gray: var(--muted); }
+:root[data-theme='light'] { --job-blue: #2f5fd0; --job-purple: #7c4dd6; }
+.mail-tag.job-tone-blue { --tag: var(--job-blue); }
+.mail-tag.job-tone-purple { --tag: var(--job-purple); }
+.mail-tag.job-tone-amber { --tag: var(--job-amber); }
+.mail-tag.job-tone-green { --tag: var(--job-green); }
+.mail-tag.job-tone-red { --tag: var(--job-red); }
+.mail-tag.job-tone-gray { --tag: var(--job-gray); }
+.mail-tag[class*='job-tone-'] {
+  border-color: color-mix(in srgb, var(--tag) 24%, transparent);
+  background: color-mix(in srgb, var(--tag) 14%, transparent);
+  color: color-mix(in srgb, var(--tag) 55%, var(--text));
+}

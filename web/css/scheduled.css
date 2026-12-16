@@ -1,0 +1,150 @@
+/* Schedule send: the dialog in the composer and the Scheduled list. */
+
+/* ---------- Dialog ---------- */
+.schedule-dialog { display: grid; gap: 16px; }
+.schedule-lead { margin: 0; color: var(--text-2); font-size: 14px; line-height: 1.5; }
+.schedule-options { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.schedule-option {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.schedule-option:hover { background: var(--surface-hover); }
+.schedule-option:has(input[type='radio']:checked) { border-color: var(--accent-border); background: var(--accent-soft); }
+.schedule-option input[type='radio'] { margin: 0; accent-color: var(--accent); }
+.schedule-option-label { font-size: 14px; font-weight: 500; color: var(--text); }
+.schedule-option-time { color: var(--muted); font-size: 13px; text-align: right; }
+.schedule-custom { display: grid; grid-template-columns: 1fr; gap: 12px; cursor: default; }
+.schedule-custom-label { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.schedule-custom-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-left: 28px; }
+.schedule-custom-fields .text-field { min-width: 0; width: 100%; color-scheme: dark; }
+:root[data-theme='light'] .schedule-custom-fields .text-field { color-scheme: light; }
+.schedule-summary { margin: 0; min-height: 20px; font-size: 14px; line-height: 1.4; color: var(--text); }
+.schedule-summary.error { color: var(--danger); }
+.schedule-note { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+
+@media (max-width: 590px) {
+  .schedule-option:not(.schedule-custom) { grid-template-columns: auto 1fr; }
+  .schedule-option-time { grid-column: 2; text-align: left; }
+  .schedule-custom-fields { padding-left: 0; }
+}
+
+/* ---------- Scheduled and Reminders: the mail layout, with a status chip on each row and the details in the reading pane ---------- */
+.job-hint { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.mail-view[data-style='modern'] .mail-row-bottom .job-hint { display: none; order: 2; flex: none; }
+@container md-list (max-width: 620px) { .mail-view[data-style='modern'] .mail-row-bottom .job-hint { display: inline; } }
+.job-notices { padding: 12px 16px; }
+#jobsBadge { white-space: nowrap; }
+.mail-view .page-heading > div:first-child { min-width: 0; }
+.mail-view .heading-title:has(#jobsBadge) { flex-wrap: wrap; gap: 6px 12px; }
+.job-notices:empty { display: none; }
+.job-notices .scheduled-setup { margin: 0; }
+.scheduled-note { margin: 0; padding: 16px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.mail-list .list-empty { padding: 20px 16px 8px; }
+
+/* The reading pane. Modern uses the message pane frame (.md-msg), Classic the preview card; the contents are the same. */
+.job-facts { display: grid; margin: 8px 0 0; }
+.job-fact { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--border-soft); }
+.job-fact dt { color: var(--muted); font-size: 12px; font-weight: 500; line-height: 20px; }
+.job-fact dd { margin: 0; min-width: 0; color: var(--text); font-size: 14px; line-height: 20px; overflow-wrap: anywhere; }
+.job-fact .job-hint { margin-left: 8px; }
+.job-people { display: flex; flex-wrap: wrap; gap: 6px; max-height: 168px; margin: 0; padding: 0; overflow: auto; list-style: none; }
+.job-people li { max-width: 100%; padding: 1px 10px; overflow: hidden; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); color: var(--text-2); font-size: 12px; line-height: 20px; text-overflow: ellipsis; white-space: nowrap; }
+.job-note { margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--border-soft); border-radius: 10px; background: var(--surface-2); color: var(--text-2); font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+.job-note.is-error { border-color: color-mix(in srgb, var(--danger) 35%, transparent); background: color-mix(in srgb, var(--danger) 8%, transparent); color: var(--text); }
+.job-footnote { margin: 16px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.message-actions.job-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.md-msg.job-detail .md-body { padding: 0 0 24px; }
+.md-msg.job-detail .md-reply:empty { display: none; }
+
+/* Nothing to show: a quiet row, not a card. */
+.list-empty { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; max-height: 96px; padding: 10px 2px; color: var(--muted); font-size: 12px; }
+.list-empty-icon { display: inline-grid; flex: none; place-items: center; width: 20px; height: 20px; color: var(--muted); }
+.list-empty-icon svg { width: 20px; height: 20px; }
+.list-empty b { color: var(--text); font-size: 13px; font-weight: 600; }
+.list-empty-text { min-width: 0; }
+
+@media (max-width: 850px) {
+  .md-page .md-msg.job-detail .md-body { margin-left: 0; margin-right: 0; }
+}
+@media (max-width: 560px) {
+  .list-empty { align-items: flex-start; }
+  .list-empty b { flex: 1 1 calc(100% - 40px); }
+  .list-empty-text { flex: 1 1 100%; }
+  .job-fact { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+}
+
+.scheduled-setup { margin-bottom: 16px; }
+
+/* ---------- Settings: Scheduled send ---------- */
+.schedule-intro { margin-bottom: 16px; font-size: 13px; line-height: 1.6; color: var(--text-2); }
+.schedule-state {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.schedule-state b { display: block; font-size: 14px; color: var(--text); }
+.schedule-state p { margin: 4px 0 0; font-size: 12px; line-height: 1.5; color: var(--text-2); }
+.schedule-state-icon { display: grid; place-items: center; flex: 0 0 auto; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--border); color: var(--muted); }
+.schedule-state.is-ok { border-color: var(--accent-border); background: var(--accent-soft); }
+.schedule-state.is-ok .schedule-state-icon { color: var(--accent); border-color: var(--accent-border); }
+.schedule-state.is-warn { border-color: var(--warn-border); background: var(--warn-bg); }
+.schedule-state.is-warn .schedule-state-icon { color: var(--orange); border-color: var(--warn-border); }
+.schedule-imap { margin: 12px 2px 0; font-size: 12px; line-height: 1.5; color: var(--text-2); }
+.schedule-imap.is-warn { color: var(--orange); }
+.schedule-heading { margin: 24px 0 10px; font-size: 14px; }
+.schedule-auto { max-width: 560px; }
+.schedule-auto .list-actions { margin-top: 14px; }
+.schedule-auto .schedule-state { margin-top: 14px; }
+.modal-message + .schedule-steps { margin-top: 12px; }
+.schedule-auto .schedule-heading:first-child { margin-top: 20px; }
+.schedule-steps { display: grid; gap: 8px; margin: 0 0 18px; padding-left: 20px; font-size: 13px; line-height: 1.55; color: var(--text-2); }
+.schedule-steps b { color: var(--text); }
+.inline-link { color: var(--accent); text-decoration: none; }
+.inline-link:hover { text-decoration: underline; }
+.inline-link [data-icon] { margin-left: 3px; vertical-align: -2px; }
+.schedule-form { display: grid; gap: 12px; max-width: 520px; }
+.schedule-result { min-height: 18px; margin: 0; font-size: 12px; line-height: 1.5; color: var(--text-2); }
+.schedule-result.is-ok { color: var(--green); }
+.schedule-result.is-error { color: var(--danger); }
+.schedule-copy { margin-top: 20px; }
+
+/* ---------- Composer: send later suggestion ---------- */
+.send-nudge-host:not(:empty) { padding: 0 23px 16px; }
+.send-nudge {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  animation: send-nudge-in 160ms var(--ease);
+}
+.send-nudge-icon { display: grid; place-items: center; flex: 0 0 auto; color: var(--accent); }
+.send-nudge-text { flex: 1 1 220px; min-width: 0; margin: 0; color: var(--text); font-size: 13px; line-height: 1.45; }
+.send-nudge-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+@keyframes send-nudge-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 590px) {
+  .send-nudge-host:not(:empty) { padding: 0 13px 13px; }
+  .send-nudge-actions { width: 100%; }
+  .send-nudge-actions .btn:not(.ghost) { flex: 1 1 0; }
+}
+
+/* ---------- Settings: Send later ---------- */
+.nudge-form { display: grid; }
+.nudge-hours { margin: 4px 0 0; padding: 12px 0; }
+.nudge-hours.is-disabled { opacity: 0.5; }
+.nudge-form .switch:disabled { opacity: 0.5; cursor: default; }

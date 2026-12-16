@@ -1,0 +1,2 @@
+/* Self-hosted Inter (variable weight), served from the installed @fontsource package, so no request leaves for Google. The address is relative: the server serves the vendored files under the same per-deployment prefix as this folder. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url('../vendor/fonts/inter/inter-latin-wght-normal.woff2') format('woff2-variations')}
